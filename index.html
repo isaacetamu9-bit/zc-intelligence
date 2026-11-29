@@ -52,22 +52,21 @@ button {
 </div>
 <script>
   
- function talk() {
+function talk() {
   const message = document.getElementById("message").value.trim();
+
   if (!message) return;
+
+  const reply = document.getElementById("reply");
+
+  if (typeof ZCEmotionCore === "undefined") {
+    reply.innerText = "ZC is not ready. Please try again.";
+    return;
+  }
 
   const result = ZCEmotionCore.understand(message);
 
-  document.getElementById("reply").innerText =
-    "ZC (" + result.emotion + "): " + result.response;
-
-  document.getElementById("message").value = "";
-} const message = document.getElementById("message").value.trim();
-  if (!message) return;
-
-  const result = ZCEmotionCore.understand(message);
-
-  document.getElementById("reply").innerText =
+  reply.innerText =
     "ZC (" + result.emotion + "): " + result.response;
 
   document.getElementById("message").value = "";
