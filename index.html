@@ -51,12 +51,27 @@ button {
 <div id="reply">ZC is ready to listen.</div>
 </div>
 <script>
-function talk() {
+  
+ function talk() {
   const message = document.getElementById("message").value.trim();
   if (!message) return;
+
+  const result = ZCEmotionCore.understand(message);
+
   document.getElementById("reply").innerText =
-    "I'm listening. Thank you for sharing that with me. Tell me more.";
+    "ZC (" + result.emotion + "): " + result.response;
+
   document.getElementById("message").value = "";
+} const message = document.getElementById("message").value.trim();
+  if (!message) return;
+
+  const result = ZCEmotionCore.understand(message);
+
+  document.getElementById("reply").innerText =
+    "ZC (" + result.emotion + "): " + result.response;
+
+  document.getElementById("message").value = "";
+}
 }
 </script>
 <!-- ZC EMOTION CORE -->
