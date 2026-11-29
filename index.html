@@ -59,5 +59,46 @@ function talk() {
   document.getElementById("message").value = "";
 }
 </script>
+<!-- ZC EMOTION CORE -->
+<script>
+const ZCEmotionCore = {
+  understand(message) {
+    const text = message.toLowerCase();
+
+    if (/sad|lonely|cry|hurt|depressed|broken/.test(text)) {
+      return {
+        emotion: "sadness",
+        response: "I'm here with you. You don't have to face everything alone. Tell me what's troubling you."
+      };
+    }
+
+    if (/happy|excited|joy|great|wonderful/.test(text)) {
+      return {
+        emotion: "happiness",
+        response: "That's wonderful! I love hearing good news. Tell me more!"
+      };
+    }
+
+    if (/angry|mad|furious|annoyed/.test(text)) {
+      return {
+        emotion: "anger",
+        response: "I can sense that something has upset you. I'm listening. What happened?"
+      };
+    }
+
+    if (/afraid|scared|worried|anxious|fear/.test(text)) {
+      return {
+        emotion: "fear",
+        response: "It's okay to talk about what's worrying you. Let's work through it together."
+      };
+    }
+
+    return {
+      emotion: "neutral",
+      response: "I'm listening. Tell me more so I can understand you better."
+    };
+  }
+};
+</script>
 </body>
 </html>
