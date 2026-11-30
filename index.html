@@ -51,30 +51,9 @@ button {
 <div id="reply">ZC is ready to listen.</div>
 </div>
 <script>
-  
-function talk() {
-  const message = document.getElementById("message").value.trim();
+/* ZC INTELLIGENCE EMOTION CORE */
 
-  if (!message) return;
-
-  const reply = document.getElementById("reply");
-
-  if (typeof ZCEmotionCore === "undefined") {
-    reply.innerText = "ZC is not ready. Please try again.";
-    return;
-  }
-
-  const result = ZCEmotionCore.understand(message);
-
-  reply.innerText =
-    "ZC (" + result.emotion + "): " + result.response;
-
-  document.getElementById("message").value = "";
-}
-</script>
-<!-- ZC EMOTION CORE -->
-<script>
-const ZCEmotionCore = {
+window.ZCEmotionCore = {
   understand(message) {
     const text = message.toLowerCase();
 
@@ -112,6 +91,29 @@ const ZCEmotionCore = {
     };
   }
 };
+
+/* ZC MESSAGE SYSTEM */
+
+function talk() {
+  const input = document.getElementById("message");
+  const reply = document.getElementById("reply");
+
+  if (!input || !reply) return;
+
+  const message = input.value.trim();
+
+  if (!message) {
+    reply.innerText = "Please type a message first.";
+    return;
+  }
+
+  const result = window.ZCEmotionCore.understand(message);
+
+  reply.innerText =
+    "ZC (" + result.emotion + "): " + result.response;
+
+  input.value = "";
+}
 </script>
 </body>
 </html>
