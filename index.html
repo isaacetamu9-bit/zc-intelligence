@@ -131,6 +131,56 @@ window.ZCBrain = {
       };
     }
 
+       // ZC MEMORY COMMANDS
+
+    if (/forget everything|forget all|clear memories/i.test(message)) {
+      if (window.ZCMemory) window.ZCMemory.clear();
+
+      return {
+        assistant: this.name,
+        status: this.status,
+        message: message,
+        emotion: null,
+        memories: [],
+        response: "I've cleared your saved memories."
+      };
+    }
+
+    if (/what do you remember|show my memories|list memories|recall memories/i.test(message)) {
+      const memories = window.ZCMemory
+        ? window.ZCMemory.getAll()
+        : [];
+
+      return {
+        assistant: this.name,
+        status: this.status,
+        message: message,
+        emotion: null,
+        memories: memories,
+        response: memories.length
+          ? "Here is what I remember: " + memories.map(m => m.note).join("; ")
+          : "I don't have any saved memories yet."
+      };
+    }
+
+    const rememberMatch = message.match(/remember that\s+(.+)/i);
+
+    if (rememberMatch) {
+      const note = rememberMatch[1].trim().replace(/[.!?]+$/, "");
+      const saved = window.ZCMemory && window.ZCMemory.save(note);
+
+      return {
+        assistant: this.name,
+        status: this.status,
+        message: message,
+        emotion: null,
+        memories: saved ? [{ note: note }] : [],
+        response: saved
+          ? "I'll remember: " + note
+          : "My memory system is not available."
+      };
+    }
+
     const memories = window.ZCMemory
       ? window.ZCMemory.getAll()
       : [];
@@ -160,8 +210,6 @@ window.ZCBrain = {
       memories: remembered,
       response: response
     };
-  }
-};
 console.log("ZC AI Brain initialized.");
 </script>
 <!-- ZC MEMORY SYSTEM -->
