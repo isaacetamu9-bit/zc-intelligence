@@ -1,244 +1,201 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-<title>ZC Intelligence</title>
-<style>
-body {
-  background: #071426;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  padding: 40px 15px;
-}
-.container {
-  max-width: 650px;
-  margin: auto;
-}
-h1 { color: #38aaff; }
-p { color: #cbd5e1; }
-input {
-  padding: 14px;
-  width: 65%;
-  border-radius: 8px;
-  border: none;
-}
-button {
-  padding: 14px;
-  background: #168cff;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-}
-#reply {
-  margin-top: 25px;
-  padding: 20px;
-  background: #10243d;
-  border-radius: 10px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZC Intelligence</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #071426;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    .container {
+      max-width: 600px;
+      margin: 70px auto;
+      padding: 25px;
+      background: #10243d;
+      border-radius: 14px;
+    }
+    h1 { color: #55c8ff; }
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #42617e;
+      border-radius: 8px;
+      background: #071426;
+      color: white;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 12px;
+      padding: 12px 30px;
+      border: 0;
+      border-radius: 8px;
+      background: #168bd0;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #reply {
+      margin-top: 22px;
+      padding: 15px;
+      background: #071426;
+      border-radius: 8px;
+      min-height: 45px;
+      line-height: 1.5;
+      text-align: left;
+    }
+    .note {
+      color: #a9bfd4;
+      font-size: 12px;
+      margin-top: 20px;
+    }
+  </style>
 </head>
 <body>
-<div class="container">
-<h1>ZC INTELLIGENCE</h1>
-<p>Your intelligent companion. Your world. Your future.</p>
-<h2>Emotion Core ❤️</h2>
-<p>I'm here to listen, understand and help you.</p>
-<input id="message" placeholder="Talk to ZC...">
-<button onclick="talk()">Send</button>
-<div id="reply">ZC is ready to listen.</div>
-</div>
-<script>
-/* ZC INTELLIGENCE EMOTION CORE */
 
-window.ZCEmotionCore = {
-  understand(message) {
-    const text = message.toLowerCase();
+  <div class="container">
+    <h1>ZC INTELLIGENCE</h1>
+    <p>Your intelligent assistant is ready.</p>
 
-    if (/sad|lonely|cry|hurt|depressed|broken/.test(text)) {
-      return {
-        emotion: "sadness",
-        response: "I'm here with you. You don't have to face everything alone. Tell me what's troubling you."
-      };
-    }
+    <input id="message" type="text" placeholder="Talk to ZC...">
+    <button onclick="talk()">Send</button>
 
-    if (/happy|excited|joy|great|wonderful/.test(text)) {
-      return {
-        emotion: "happiness",
-        response: "That's wonderful! I love hearing good news. Tell me more!"
-      };
-    }
+    <div id="reply">ZC is ready to listen.</div>
 
-    if (/angry|mad|furious|annoyed/.test(text)) {
-      return {
-        emotion: "anger",
-        response: "I can sense that something has upset you. I'm listening. What happened?"
-      };
-    }
+    <p class="note">ZC Memory is stored locally in this browser.</p>
+  </div>
 
-    if (/afraid|scared|worried|anxious|fear/.test(text)) {
-      return {
-        emotion: "fear",
-        response: "It's okay to talk about what's worrying you. Let's work through it together."
-      };
-    }
+  <script>
+    window.ZCMemory = {
+      key: "zc_memory",
 
-    return {
-      emotion: "neutral",
-      response: "I'm listening. Tell me more so I can understand you better."
+      save: function(note) {
+        if (!note) return false;
+        var memories = this.getAll();
+        memories.push(note);
+        localStorage.setItem(this.key, JSON.stringify(memories));
+        return true;
+      },
+
+      getAll: function() {
+        try {
+          return JSON.parse(localStorage.getItem(this.key)) || [];
+        } catch (error) {
+          return [];
+        }
+      },
+
+      clear: function() {
+        localStorage.removeItem(this.key);
+      }
     };
-  }
-};
 
-/* ZC MESSAGE SYSTEM */
+    window.ZCEmotionCore = {
+      understand: function(message) {
+        var text = message.toLowerCase();
 
-const result = window.ZCBrain.process(message);
+        if (text.indexOf("sad") !== -1 ||
+            text.indexOf("depressed") !== -1 ||
+            text.indexOf("lonely") !== -1) {
+          return {
+            emotion: "sadness",
+            response: "I'm here with you. You don't have to face everything alone. Tell me what's troubling you."
+          };
+        }
 
-const emotionName = result.emotion
-  ? result.emotion.emotion
-  : "neutral";
+        if (text.indexOf("happy") !== -1 ||
+            text.indexOf("excited") !== -1) {
+          return {
+            emotion: "happiness",
+            response: "That's wonderful! I am glad to hear that. Tell me more."
+          };
+        }
 
-reply.innerText =
-  "ZC (" + emotionName + "): " + result.response;
-  input.value = "";
-}
-</script>
+        if (text.indexOf("angry") !== -1 ||
+            text.indexOf("furious") !== -1) {
+          return {
+            emotion: "anger",
+            response: "I can hear that you're upset. Take your time and tell me what happened."
+          };
+        }
 
-<!-- ZC CENTRAL AI BRAIN -->
-<script>
-window.ZCBrain = {
-  name: "ZC Intelligence",
-  version: "1.1",
-  status: "online",
+        return {
+          emotion: "neutral",
+          response: "I'm listening. Thank you for sharing that with me. Tell me more."
+        };
+      }
+    };
 
-  process(message) {
-    if (!message || !message.trim()) {
-      return {
-        response: "Please give me something to work on.",
-        emotion: null
-      };
+    window.ZCBrain = {
+      process: function(message) {
+        var text = message.trim();
+
+        var rememberMatch = text.match(/^remember that\s+(.+)/i);
+
+        if (rememberMatch) {
+          window.ZCMemory.save(rememberMatch[1]);
+          return {
+            emotion: "memory",
+            response: "I have saved that in this browser's memory."
+          };
+        }
+
+        if (/what do you remember|show my memories|list memories|recall memories/i.test(text)) {
+          var memories = window.ZCMemory.getAll();
+
+          return {
+            emotion: "memory",
+            response: memories.length
+              ? "Here is what I remember: " + memories.join("; ")
+              : "I don't have any saved memories yet."
+          };
+        }
+
+        if (/forget everything|forget all|clear memories/i.test(text)) {
+          window.ZCMemory.clear();
+          return {
+            emotion: "memory",
+            response: "Your saved browser memories have been cleared."
+          };
+        }
+
+        return window.ZCEmotionCore.understand(text);
+      }
+    };
+
+    function talk() {
+      var input = document.getElementById("message");
+      var reply = document.getElementById("reply");
+      var message = input.value.trim();
+
+      if (!message) {
+        reply.innerText = "Please type a message first.";
+        return;
+      }
+
+      try {
+        var result = window.ZCBrain.process(message);
+        reply.innerText = "ZC (" + result.emotion + "): " + result.response;
+      } catch (error) {
+        reply.innerText = "ZC encountered an error. Please try again.";
+      }
+
+      input.value = "";
     }
 
-       // ZC MEMORY COMMANDS
-
-    if (/forget everything|forget all|clear memories/i.test(message)) {
-      if (window.ZCMemory) window.ZCMemory.clear();
-
-      return {
-        assistant: this.name,
-        status: this.status,
-        message: message,
-        emotion: null,
-        memories: [],
-        response: "I've cleared your saved memories."
-      };
-    }
-
-    if (/what do you remember|show my memories|list memories|recall memories/i.test(message)) {
-      const memories = window.ZCMemory
-        ? window.ZCMemory.getAll()
-        : [];
-
-      return {
-        assistant: this.name,
-        status: this.status,
-        message: message,
-        emotion: null,
-        memories: memories,
-        response: memories.length
-          ? "Here is what I remember: " + memories.map(m => m.note).join("; ")
-          : "I don't have any saved memories yet."
-      };
-    }
-
-    const rememberMatch = message.match(/remember that\s+(.+)/i);
-
-    if (rememberMatch) {
-      const note = rememberMatch[1].trim().replace(/[.!?]+$/, "");
-      const saved = window.ZCMemory && window.ZCMemory.save(note);
-
-      return {
-        assistant: this.name,
-        status: this.status,
-        message: message,
-        emotion: null,
-        memories: saved ? [{ note: note }] : [],
-        response: saved
-          ? "I'll remember: " + note
-          : "My memory system is not available."
-      };
-    }
-
-    const memories = window.ZCMemory
-      ? window.ZCMemory.getAll()
-      : [];
-
-    const emotion = window.ZCEmotionCore
-      ? window.ZCEmotionCore.understand(message)
-      : null;
-
-    const remembered = memories.filter(memory =>
-      message.toLowerCase().includes(memory.note.toLowerCase())
-    );
-
-    let response = emotion
-      ? emotion.response
-      : "I'm ready to help. Tell me more.";
-
-    if (remembered.length > 0) {
-      response += " I also remember: " +
-        remembered.map(memory => memory.note).join("; ");
-    }
-
-    return {
-      assistant: this.name,
-      status: this.status,
-      message: message,
-      emotion: emotion,
-      memories: remembered,
-      response: response
-       };
-  }
-};
-  
-console.log("ZC AI Brain initialized.");
-</script>
-<!-- ZC MEMORY SYSTEM -->
-<script>
-window.ZCMemory = {
-  key: "zc_memory",
-
-  save(note) {
-    if (!note || !note.trim()) return false;
-
-    let memories = this.getAll();
-
-    memories.push({
-      note: note.trim(),
-      date: new Date().toISOString()
+    document.getElementById("message").addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        talk();
+      }
     });
+  </script>
 
-    localStorage.setItem(this.key, JSON.stringify(memories));
-
-    return true;
-  },
-
-  getAll() {
-    try {
-      return JSON.parse(localStorage.getItem(this.key)) || [];
-    } catch (error) {
-      return [];
-    }
-  },
-
-  clear() {
-    localStorage.removeItem(this.key);
-  }
-};
-
-console.log("ZC Memory System initialized.");
-</script>  
 </body>
 </html>
