@@ -94,24 +94,14 @@ window.ZCEmotionCore = {
 
 /* ZC MESSAGE SYSTEM */
 
-function talk() {
-  const input = document.getElementById("message");
-  const reply = document.getElementById("reply");
+const result = window.ZCBrain.process(message);
 
-  if (!input || !reply) return;
+const emotionName = result.emotion
+  ? result.emotion.emotion
+  : "neutral";
 
-  const message = input.value.trim();
-
-  if (!message) {
-    reply.innerText = "Please type a message first.";
-    return;
-  }
-
-  const result = window.ZCEmotionCore.understand(message);
-
-  reply.innerText =
-    "ZC (" + result.emotion + "): " + result.response;
-
+reply.innerText =
+  "ZC (" + emotionName + "): " + result.response;
   input.value = "";
 }
 </script>
