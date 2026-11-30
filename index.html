@@ -252,8 +252,29 @@ window.ZCLearning = {
 },
   load: function() {
     try {
-      this.knowledge =
-        JSON.parse(localStorage.getItem("zc_knowledge")) || [];
+    var savedKnowledge =
+  JSON.parse(localStorage.getItem("zc_knowledge")) || [];
+
+this.knowledge = [];
+
+for (var i = 0; i < savedKnowledge.length; i++) {
+  var item = savedKnowledge[i];
+
+  var existing = this.knowledge.find(function(entry) {
+    return entry.topic.toLowerCase() === item.topic.toLowerCase();
+  });
+
+  if (existing) {
+    existing.information = item.information;
+  } else {
+    this.knowledge.push(item);
+  }
+}
+
+localStorage.setItem(
+  "zc_knowledge",
+  JSON.stringify(this.knowledge)
+);
     } catch (error) {
       this.knowledge = [];
     }
