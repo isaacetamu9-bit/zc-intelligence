@@ -196,6 +196,43 @@
       }
     });
   </script>
+<script>
+window.ZCLearning = {
+  knowledge: [],
 
+  learn: function(topic, information) {
+    if (!topic || !information) return false;
+
+    this.knowledge.push({
+      topic: topic,
+      information: information
+    });
+
+    localStorage.setItem(
+      "zc_knowledge",
+      JSON.stringify(this.knowledge)
+    );
+
+    return true;
+  },
+
+  load: function() {
+    try {
+      this.knowledge =
+        JSON.parse(localStorage.getItem("zc_knowledge")) || [];
+    } catch (error) {
+      this.knowledge = [];
+    }
+  },
+
+  search: function(topic) {
+    return this.knowledge.filter(function(item) {
+      return item.topic.toLowerCase().includes(topic.toLowerCase());
+    });
+  }
+};
+
+window.ZCLearning.load();
+</script>
 </body>
 </html>
