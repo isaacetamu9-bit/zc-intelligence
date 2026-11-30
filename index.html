@@ -227,22 +227,29 @@ if (knowledgeMatch) {
 window.ZCLearning = {
   knowledge: [],
 
-  learn: function(topic, information) {
-    if (!topic || !information) return false;
+ learn: function(topic, information) {
+  if (!topic || !information) return false;
 
+  var existing = this.knowledge.find(function(item) {
+    return item.topic.toLowerCase() === topic.toLowerCase();
+  });
+
+  if (existing) {
+    existing.information = information;
+  } else {
     this.knowledge.push({
       topic: topic,
       information: information
     });
+  }
 
-    localStorage.setItem(
-      "zc_knowledge",
-      JSON.stringify(this.knowledge)
-    );
+  localStorage.setItem(
+    "zc_knowledge",
+    JSON.stringify(this.knowledge)
+  );
 
-    return true;
-  },
-
+  return true;
+},
   load: function() {
     try {
       this.knowledge =
