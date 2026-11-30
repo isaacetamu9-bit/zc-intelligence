@@ -136,8 +136,35 @@
     window.ZCBrain = {
       process: function(message) {
         var text = message.trim();
+var learnMatch = text.match(/^learn that (.+?) means (.+)$/i);
 
-        var rememberMatch = text.match(/^remember that\s+(.+)/i);
+if (learnMatch) {
+  window.ZCLearning.learn(
+    learnMatch[1].trim(),
+    learnMatch[2].trim()
+  );
+
+  return {
+    emotion: "learning",
+    response: "I have learned that " +
+      learnMatch[1] + " means " + learnMatch[2]
+  };
+}
+
+var knowledgeMatch = text.match(/^what does (.+) mean\??$/i);
+
+if (knowledgeMatch) {
+  var results = window.ZCLearning.search(knowledgeMatch[1]);
+
+  return {
+    emotion: "knowledge",
+    response: results.length
+      ? results.map(function(item) {
+          return item.topic + " means " + item.information;
+        }).join("; ")
+      : "I haven't learned that yet. You can teach me."
+  };
+}        var rememberMatch = text.match(/^remember that\s+(.+)/i);
 
         if (rememberMatch) {
           window.ZCMemory.save(rememberMatch[1]);
