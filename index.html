@@ -151,10 +151,13 @@ if (learnMatch) {
   };
 }
 
-var knowledgeMatch = text.match(/^what does (.+) mean\??$/i);
+var knowledgeMatch = text.match(
+  /^(?:what does|what is|explain|tell me about)\s+(.+?)(?:\s+mean)?\??$/i
+);
 
 if (knowledgeMatch) {
-  var results = window.ZCLearning.search(knowledgeMatch[1]);
+  var question = knowledgeMatch[1].trim();
+  var results = window.ZCLearning.search(question);
 
   return {
     emotion: "knowledge",
@@ -164,7 +167,7 @@ if (knowledgeMatch) {
         }).join("; ")
       : "I haven't learned that yet. You can teach me."
   };
-}        var rememberMatch = text.match(/^remember that\s+(.+)/i);
+}   var rememberMatch = text.match(/^remember that\s+(.+)/i);
 
         if (rememberMatch) {
           window.ZCMemory.save(rememberMatch[1]);
