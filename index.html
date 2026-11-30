@@ -281,10 +281,16 @@ localStorage.setItem(
   },
 
   search: function(topic) {
-    return this.knowledge.filter(function(item) {
-      return item.topic.toLowerCase().includes(topic.toLowerCase());
-    });
-  }
+  var query = topic.toLowerCase().trim();
+
+  return this.knowledge.filter(function(item) {
+    var savedTopic = item.topic.toLowerCase();
+    var savedInfo = item.information.toLowerCase();
+
+    return savedTopic.includes(query) ||
+           savedInfo.includes(query);
+  });
+}
 };
 
 window.ZCLearning.load();
