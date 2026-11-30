@@ -115,5 +115,38 @@ function talk() {
   input.value = "";
 }
 </script>
+
+<!-- ZC CENTRAL AI BRAIN -->
+<script>
+window.ZCBrain = {
+  name: "ZC Intelligence",
+  version: "1.0",
+
+  status: "online",
+
+  process(message) {
+    if (!message || !message.trim()) {
+      return "Please give me something to work on.";
+    }
+
+    const emotion = window.ZCEmotionCore
+      ? window.ZCEmotionCore.understand(message)
+      : null;
+
+    return {
+      assistant: this.name,
+      status: this.status,
+      message: message,
+      emotion: emotion,
+      response: emotion
+        ? emotion.response
+        : "I'm ready to help. Tell me more."
+    };
+  }
+};
+
+console.log("ZC AI Brain initialized.");
+</script>
+  
 </body>
 </html>
