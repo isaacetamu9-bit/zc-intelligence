@@ -1533,6 +1533,29 @@ window.ZCAgents.coordinate = function (task) {
 })();
 </script>
 
+<script>
+(function () {
+  "use strict";
+
+  if (!window.ZCCoreIntelligence ||
+      !window.ZCContextualReasoning) {
+    console.error("ZC reasoning connection unavailable.");
+    return;
+  }
+
+  window.ZCCoreIntelligence.contextualReason = function (subject) {
+    return window.ZCContextualReasoning.analyze(subject);
+  };
+
+  window.ZCCoreIntelligence.getContextualReasoningStatus = function () {
+    return window.ZCContextualReasoning.getStatus();
+  };
+
+  console.log("ZC Contextual Reasoning connected to Core Intelligence.");
+
+})();
+</script>
+
 </body>
 </html>
 
