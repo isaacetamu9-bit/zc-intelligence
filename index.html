@@ -1,33 +1,91 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZC Intelligence</title>
+  <meta name="theme-color" content="#071426">
+  <title>ZC Intelligence | Zenith Core</title>
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      padding: 20px;
+      padding: 18px;
       background: #071426;
-      color: white;
+      color: #edf6ff;
       font-family: Arial, sans-serif;
-      text-align: center;
     }
 
     .container {
-      max-width: 600px;
-      margin: 70px auto;
-      padding: 25px;
+      max-width: 760px;
+      margin: 35px auto;
+      padding: 24px;
       background: #10243d;
-      border-radius: 14px;
+      border: 1px solid #244765;
+      border-radius: 15px;
     }
 
-    h1 { color: #55c8ff; }
+    h1 {
+      color: #55c8ff;
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    .tagline {
+      color: #a9bfd4;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .status {
+      margin: 22px 0;
+      padding: 13px;
+      background: #071426;
+      border-radius: 9px;
+      color: #55c8ff;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .section-title {
+      color: #55c8ff;
+      margin-top: 25px;
+      font-size: 16px;
+    }
+
+    .modules {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .module {
+      background: #0a1b30;
+      border: 1px solid #244765;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .module strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #55c8ff;
+    }
+
+    .module small {
+      color: #a9bfd4;
+    }
+
+    .input-area {
+      margin-top: 25px;
+    }
 
     input {
-      box-sizing: border-box;
       width: 100%;
       padding: 14px;
       border: 1px solid #42617e;
@@ -38,30 +96,56 @@
     }
 
     button {
-      margin-top: 12px;
-      padding: 12px 30px;
+      padding: 12px 20px;
+      margin-top: 10px;
       border: 0;
       border-radius: 8px;
       background: #168bd0;
       color: white;
-      font-size: 16px;
+      font-size: 14px;
       cursor: pointer;
     }
 
-    #reply {
-      margin-top: 22px;
-      padding: 15px;
-      background: #071426;
-      border-radius: 8px;
-      min-height: 45px;
-      line-height: 1.5;
-      text-align: left;
+    button:hover {
+      background: #0878b9;
     }
 
-    .note {
+    .secondary {
+      background: #244765;
+    }
+
+    #reply {
+      margin-top: 18px;
+      padding: 16px;
+      min-height: 65px;
+      background: #071426;
+      border: 1px solid #244765;
+      border-radius: 9px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .help {
       color: #a9bfd4;
       font-size: 12px;
-      margin-top: 20px;
+      line-height: 1.8;
+    }
+
+    .footer {
+      text-align: center;
+      color: #7896b3;
+      font-size: 11px;
+      margin-top: 25px;
+    }
+
+    @media (max-width: 480px) {
+      .modules {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        padding: 16px;
+      }
     }
   </style>
 </head>
@@ -69,322 +153,796 @@
 <body>
 
   <div class="container">
+
     <h1>ZC INTELLIGENCE</h1>
-    <p>Your intelligent assistant is ready.</p>
 
-    <input id="message" type="text" placeholder="Talk to ZC...">
-    <button onclick="talk()">Send</button>
+    <p class="tagline">
+      Zenith Core — The intelligence at the centre
+      of limitless possibilities.
+    </p>
 
-    <div id="reply">ZC is ready to listen.</div>
+    <div class="status">
+      ZC CORE ONLINE — DEVELOPMENT PROTOTYPE
+    </div>
 
-    <p class="note">ZC Memory is stored locally in this browser.</p>
+    <h3 class="section-title">INTELLIGENCE SYSTEMS</h3>
+
+    <div class="modules">
+
+      <div class="module">
+        <strong>ZC Brain</strong>
+        <small>Central processing system</small>
+      </div>
+
+      <div class="module">
+        <strong>ZC Memory</strong>
+        <small>Local information storage</small>
+      </div>
+
+      <div class="module">
+        <strong>ZC Learning</strong>
+        <small>Knowledge acquisition</small>
+      </div>
+
+      <div class="module">
+        <strong>ZC Reasoning</strong>
+        <small>Basic analysis and comparison</small>
+      </div>
+
+      <div class="module">
+        <strong>ZC Emotion Core</strong>
+        <small>Emotional expression recognition</small>
+      </div>
+
+      <div class="module">
+        <strong>ZC Agent Architecture</strong>
+        <small>Foundation for specialist agents</small>
+      </div>
+
+    </div>
+
+    <h3 class="section-title">TALK TO ZC</h3>
+
+    <div class="input-area">
+
+      <input
+        id="message"
+        type="text"
+        placeholder="Ask ZC something..."
+        autocomplete="off"
+      >
+
+      <button onclick="talk()">SEND MESSAGE</button>
+
+      <button class="secondary" onclick="showCapabilities()">
+        CAPABILITIES
+      </button>
+
+    </div>
+
+    <div id="reply">
+      ZC Intelligence is ready to listen.
+    </div>
+
+    <h3 class="section-title">COMMAND GUIDE</h3>
+
+    <div class="help">
+      Learn: learn that courage means being brave
+
+      <br>
+
+      Remember: remember that my project is ZC Intelligence
+
+      <br>
+
+      Recall: what do you remember
+
+      <br>
+
+      Knowledge: what does courage mean
+
+      <br>
+
+      Reason: reason about courage
+
+      <br>
+
+      Compare: compare courage and confidence
+
+      <br>
+
+      Emotion: I am feeling happy
+
+    </div>
+
+    <p class="footer">
+      ZC INTELLIGENCE | ZENITH CORE
+      <br>
+      Global Intelligence Ecosystem — Development Phase
+    </p>
+
   </div>
 
-  <script>
 
-    // ZC MEMORY SYSTEM
-    window.ZCMemory = {
-      key: "zc_memory",
+<script>
 
-      save: function(note) {
-        if (!note) return false;
+// =====================================
+// ZC SECURITY FOUNDATION
+// =====================================
 
-        var memories = this.getAll();
-        memories.push(note);
+window.ZCSecurity = {
 
-        localStorage.setItem(
-          this.key,
-          JSON.stringify(memories)
-        );
+  storageAvailable: function() {
+    try {
+      var test = "__zc_test__";
+      localStorage.setItem(test, "1");
+      localStorage.removeItem(test);
+      return true;
+    } catch (error) {
+      return false;
+    }
+  },
 
-        return true;
-      },
+  save: function(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (error) {
+      return false;
+    }
+  },
 
-      getAll: function() {
-        try {
-          var saved = JSON.parse(
-            localStorage.getItem(this.key)
-          );
+  load: function(key, fallback) {
+    try {
+      var value = localStorage.getItem(key);
 
-          return Array.isArray(saved) ? saved : [];
-        } catch (error) {
-          return [];
-        }
-      },
+      return value ? JSON.parse(value) : fallback;
 
-      clear: function() {
-        localStorage.removeItem(this.key);
-      }
-    };
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+};
 
 
-    // ZC LEARNING SYSTEM
-    window.ZCLearning = {
-      knowledge: [],
+// =====================================
+// ZC MEMORY CORE
+// =====================================
 
-      learn: function(topic, information) {
-        if (!topic || !information) return false;
+window.ZCMemory = {
 
-        var existing = this.knowledge.find(function(item) {
-          return item.topic.toLowerCase() === topic.toLowerCase();
+  key: "zc_memory",
+
+  save: function(note) {
+
+    if (!note) return false;
+
+    var memories = this.getAll();
+
+    memories.push(note);
+
+    return window.ZCSecurity.save(
+      this.key,
+      memories
+    );
+
+  },
+
+  getAll: function() {
+
+    var memories = window.ZCSecurity.load(
+      this.key,
+      []
+    );
+
+    return Array.isArray(memories) ? memories : [];
+
+  },
+
+  clear: function() {
+
+    try {
+      localStorage.removeItem(this.key);
+      return true;
+    } catch (error) {
+      return false;
+    }
+
+  }
+
+};
+
+
+// =====================================
+// ZC LEARNING CORE
+// =====================================
+
+window.ZCLearning = {
+
+  knowledge: [],
+
+  learn: function(topic, information) {
+
+    if (!topic || !information) return false;
+
+    topic = topic.trim();
+    information = information.trim();
+
+    var existing = this.knowledge.find(function(item) {
+
+      return item.topic.toLowerCase() ===
+        topic.toLowerCase();
+
+    });
+
+    if (existing) {
+
+      existing.information = information;
+
+    } else {
+
+      this.knowledge.push({
+        topic: topic,
+        information: information
+      });
+
+    }
+
+    return window.ZCSecurity.save(
+      "zc_knowledge",
+      this.knowledge
+    );
+
+  },
+
+  load: function() {
+
+    var saved = window.ZCSecurity.load(
+      "zc_knowledge",
+      []
+    );
+
+    if (!Array.isArray(saved)) {
+      this.knowledge = [];
+      return;
+    }
+
+    this.knowledge = saved.filter(function(item) {
+
+      return item &&
+        typeof item.topic === "string" &&
+        typeof item.information === "string";
+
+    });
+
+  },
+
+  search: function(topic) {
+
+    var query = topic.toLowerCase().trim();
+
+    if (!query) return [];
+
+    var words = query.split(/\s+/);
+
+    return this.knowledge.filter(function(item) {
+
+      var combined = (
+        item.topic + " " + item.information
+      ).toLowerCase();
+
+      return combined.indexOf(query) !== -1 ||
+        words.some(function(word) {
+
+          return word.length > 2 &&
+            combined.indexOf(word) !== -1;
+
         });
 
-        if (existing) {
-          existing.information = information;
-        } else {
-          this.knowledge.push({
-            topic: topic,
-            information: information
-          });
-        }
+    });
 
-        localStorage.setItem(
-          "zc_knowledge",
-          JSON.stringify(this.knowledge)
-        );
+  }
 
-        return true;
-      },
+};
 
-      load: function() {
-        try {
-          var saved = JSON.parse(
-            localStorage.getItem("zc_knowledge")
-          ) || [];
 
-          this.knowledge = saved.filter(function(item) {
-            return item &&
-              typeof item.topic === "string" &&
-              typeof item.information === "string";
-          });
+// Load existing knowledge
+window.ZCLearning.load();
 
-        } catch (error) {
-          this.knowledge = [];
-        }
-      },
 
-      search: function(topic) {
-        var query = topic.toLowerCase().trim();
+// =====================================
+// ZC EMOTION CORE
+// =====================================
 
-        if (!query) return [];
+window.ZCEmotionCore = {
 
-        var words = query.split(/\s+/);
+  understand: function(message) {
 
-        return this.knowledge.filter(function(item) {
-          var combined = (
-            item.topic + " " + item.information
-          ).toLowerCase();
+    var text = message.toLowerCase();
 
-          return combined.includes(query) ||
-            words.some(function(word) {
-              return word.length > 2 &&
-                combined.includes(word);
-            });
-        });
-      }
+    if (
+      text.indexOf("sad") !== -1 ||
+      text.indexOf("depressed") !== -1 ||
+      text.indexOf("lonely") !== -1
+    ) {
+
+      return {
+        emotion: "sadness",
+        response:
+          "I'm here with you. You don't have to face everything alone. Tell me what's troubling you."
+      };
+
+    }
+
+    if (
+      text.indexOf("happy") !== -1 ||
+      text.indexOf("excited") !== -1
+    ) {
+
+      return {
+        emotion: "happiness",
+        response:
+          "That's wonderful! I am glad to hear that. Tell me more."
+      };
+
+    }
+
+    if (
+      text.indexOf("angry") !== -1 ||
+      text.indexOf("furious") !== -1
+    ) {
+
+      return {
+        emotion: "anger",
+        response:
+          "I can hear that you're upset. Take your time and tell me what happened."
+      };
+
+    }
+
+    if (
+      text.indexOf("afraid") !== -1 ||
+      text.indexOf("scared") !== -1 ||
+      text.indexOf("fear") !== -1
+    ) {
+
+      return {
+        emotion: "fear",
+        response:
+          "I understand that something may feel frightening. Let's work through it carefully."
+      };
+
+    }
+
+    return {
+      emotion: "neutral",
+      response:
+        "I'm listening. Tell me more."
     };
 
+  }
 
-    // LOAD PREVIOUSLY LEARNED KNOWLEDGE
-    window.ZCLearning.load();
+};
 
 
-    // ZC EMOTION CORE
-    window.ZCEmotionCore = {
-      understand: function(message) {
-        var text = message.toLowerCase();
+// =====================================
+// ZC REASONING CORE
+// =====================================
 
-        if (
-          text.includes("sad") ||
-          text.includes("depressed") ||
-          text.includes("lonely")
-        ) {
-          return {
-            emotion: "sadness",
-            response: "I'm here with you. You don't have to face everything alone. Tell me what's troubling you."
-          };
-        }
+window.ZCReasoning = {
 
-        if (
-          text.includes("happy") ||
-          text.includes("excited")
-        ) {
-          return {
-            emotion: "happiness",
-            response: "That's wonderful! I am glad to hear that. Tell me more."
-          };
-        }
+  analyze: function(topic) {
 
-        if (
-          text.includes("angry") ||
-          text.includes("furious")
-        ) {
-          return {
-            emotion: "anger",
-            response: "I can hear that you're upset. Take your time and tell me what happened."
-          };
-        }
+    var facts = window.ZCLearning.search(topic);
 
-        return {
-          emotion: "neutral",
-          response: "I'm listening. Thank you for sharing that with me. Tell me more."
-        };
-      }
+    if (!facts.length) {
+
+      return {
+        status: "insufficient_information",
+        response:
+          "I don't have enough learned information about " +
+          topic +
+          " to reach a reliable conclusion. You can teach me more."
+      };
+
+    }
+
+    var explanation = facts.map(function(item, index) {
+
+      return "Fact " + (index + 1) + ": " +
+        item.topic + " means " + item.information;
+
+    });
+
+    return {
+      status: "analysis_complete",
+      response:
+        "REASONING REPORT\n\n" +
+        "Subject: " + topic +
+        "\n\n" +
+        explanation.join("\n") +
+        "\n\nAnalysis: These are the relevant facts currently stored in my knowledge system." +
+        "\n\nConclusion: My conclusion is limited to the information available. More evidence may be needed."
     };
 
+  },
 
-    // ZC BRAIN
-    window.ZCBrain = {
-      process: function(message) {
-        var text = message.trim();
+  compare: function(first, second) {
 
-        // LEARNING COMMAND
-        var learnMatch = text.match(
-          /^learn that (.+?) means (.+)$/i
-        );
+    var firstFacts = window.ZCLearning.search(first);
+    var secondFacts = window.ZCLearning.search(second);
 
-        if (learnMatch) {
-          window.ZCLearning.learn(
-            learnMatch[1].trim(),
-            learnMatch[2].trim()
-          );
+    if (!firstFacts.length || !secondFacts.length) {
 
-          return {
-            emotion: "learning",
-            response: "I have learned that " +
-              learnMatch[1] + " means " +
-              learnMatch[2]
-          };
-        }
+      return {
+        status: "insufficient_information",
+        response:
+          "I need learned information about both " +
+          first + " and " + second +
+          " before I can make a meaningful comparison."
+      };
 
+    }
 
-        // MEMORY COMMAND
-        var rememberMatch = text.match(
-          /^remember that\s+(.+)/i
-        );
+    var a = firstFacts.map(function(item) {
+      return item.topic + ": " + item.information;
+    });
 
-        if (rememberMatch) {
-          window.ZCMemory.save(rememberMatch[1]);
+    var b = secondFacts.map(function(item) {
+      return item.topic + ": " + item.information;
+    });
 
-          return {
-            emotion: "memory",
-            response: "I have saved that in this browser's memory."
-          };
-        }
-
-
-        // RECALL MEMORY
-        if (
-          /what do you remember|show my memories|list memories|recall memories/i.test(text)
-        ) {
-          var memories = window.ZCMemory.getAll();
-
-          return {
-            emotion: "memory",
-            response: memories.length
-              ? "Here is what I remember: " +
-                memories.join("; ")
-              : "I don't have any saved memories yet."
-          };
-        }
-
-
-        // CLEAR MEMORY
-        if (
-          /forget everything|forget all|clear memories/i.test(text)
-        ) {
-          window.ZCMemory.clear();
-
-          return {
-            emotion: "memory",
-            response: "Your saved browser memories have been cleared."
-          };
-        }
-
-
-        // KNOWLEDGE SEARCH
-        var knowledgeMatch = text.match(
-          /^(?:what does|what is|explain|tell me about)\s+(.+?)(?:\s+mean)?\??$/i
-        );
-
-        if (knowledgeMatch) {
-          var question = knowledgeMatch[1]
-            .trim()
-            .toLowerCase();
-
-          var results = window.ZCLearning.search(question);
-
-          var memoryResults = window.ZCMemory.getAll();
-
-          var matchingMemories = memoryResults.filter(
-            function(item) {
-              return item.toLowerCase().includes(question);
-            }
-          );
-
-          var knowledgeAnswers = results.map(function(item) {
-            return item.topic + " means " + item.information;
-          });
-
-          var allAnswers = knowledgeAnswers.concat(
-            matchingMemories
-          );
-
-          return {
-            emotion: "knowledge",
-            response: allAnswers.length
-              ? allAnswers.join("; ")
-              : "I haven't learned that yet. You can teach me."
-          };
-        }
-
-
-        // DEFAULT EMOTION RESPONSE
-        return window.ZCEmotionCore.understand(text);
-      }
+    return {
+      status: "comparison_complete",
+      response:
+        "COMPARISON REPORT\n\n" +
+        first + ":\n" + a.join("; ") +
+        "\n\n" +
+        second + ":\n" + b.join("; ") +
+        "\n\nAnalysis: Both subjects have been retrieved from ZC's learned knowledge. Further evidence is needed to establish which is better or more important."
     };
 
+  }
 
-    // ZC CHAT INTERFACE
-    function talk() {
-      var input = document.getElementById("message");
-      var reply = document.getElementById("reply");
-      var message = input.value.trim();
+};
 
-      if (!message) {
-        reply.innerText = "Please type a message first.";
-        return;
-      }
 
-      try {
-        var result = window.ZCBrain.process(message);
+// =====================================
+// ZC SPECIALIST AGENT FOUNDATION
+// =====================================
 
-        reply.innerText =
-          "ZC (" + result.emotion + "): " +
-          result.response;
+window.ZCAgents = {
 
-      } catch (error) {
-        reply.innerText =
-          "ZC encountered an error. Please try again.";
+  divisions: [
 
-        console.error(error);
-      }
+    "Science and Engineering",
+    "Medicine and Biotechnology",
+    "Education and Research",
+    "Business and Finance",
+    "Agriculture and Food Systems",
+    "Climate and Environment",
+    "Space and Astronomy",
+    "Transport and Infrastructure",
+    "Law and Governance",
+    "Creative Arts and Media",
+    "Voice and Language Intelligence",
+    "Emergency and Humanitarian Innovation"
 
-      input.value = "";
+  ],
+
+  status: "architecture_prototype",
+
+  list: function() {
+    return this.divisions;
+  }
+
+};
+
+
+// =====================================
+// ZC BRAIN — CENTRAL COMMAND SYSTEM
+// =====================================
+
+window.ZCBrain = {
+
+  name: "ZC Intelligence",
+
+  status: "online",
+
+  process: function(message) {
+
+    var text = message.trim();
+
+    if (!text) {
+
+      return {
+        emotion: "neutral",
+        response: "Please enter a message."
+      };
+
     }
 
 
-    // ENTER KEY SUPPORT
-    document.getElementById("message").addEventListener(
-      "keydown",
-      function(event) {
-        if (event.key === "Enter") {
-          talk();
-        }
-      }
+    // LEARNING COMMAND
+
+    var learnMatch = text.match(
+      /^learn that (.+?) means (.+)$/i
     );
 
-  </script>
+    if (learnMatch) {
+
+      var learned = window.ZCLearning.learn(
+        learnMatch[1],
+        learnMatch[2]
+      );
+
+      return {
+        emotion: "learning",
+        response: learned
+          ? "I have learned that " +
+            learnMatch[1] + " means " + learnMatch[2]
+          : "I could not save that knowledge. Please check browser storage."
+      };
+
+    }
+
+
+    // MEMORY COMMAND
+
+    var rememberMatch = text.match(
+      /^remember that\s+(.+)/i
+    );
+
+    if (rememberMatch) {
+
+      var saved = window.ZCMemory.save(
+        rememberMatch[1].trim()
+      );
+
+      return {
+        emotion: "memory",
+        response: saved
+          ? "I have saved that in this browser's memory."
+          : "I could not save that memory."
+      };
+
+    }
+
+
+    // RECALL MEMORY
+
+    if (
+      /what do you remember|show my memories|list memories|recall memories/i.test(text)
+    ) {
+
+      var memories = window.ZCMemory.getAll();
+
+      return {
+        emotion: "memory",
+        response: memories.length
+          ? "Here is what I remember: " +
+            memories.join("; ")
+          : "I don't have any saved memories yet."
+      };
+
+    }
+
+
+    // CLEAR MEMORY
+
+    if (
+      /forget everything|forget all|clear memories/i.test(text)
+    ) {
+
+      window.ZCMemory.clear();
+
+      return {
+        emotion: "memory",
+        response: "Your saved browser memories have been cleared."
+      };
+
+    }
+
+
+    // SHOW CAPABILITIES
+
+    if (
+      /what can you do|your capabilities|your abilities/i.test(text)
+    ) {
+
+      return {
+        emotion: "system",
+        response:
+          "I can learn information, search my learned knowledge, save and recall local memories, perform basic comparisons and structured analysis, and recognise some emotional expressions. My specialist divisions are currently development plans."
+      };
+
+    }
+
+
+    // LIST SPECIALIST DIVISIONS
+
+    if (
+      /list divisions|specialist divisions|your departments/i.test(text)
+    ) {
+
+      return {
+        emotion: "agents",
+        response:
+          "ZC's planned specialist divisions: " +
+          window.ZCAgents.list().join("; ")
+      };
+
+    }
+
+
+    // COMPARE TWO SUBJECTS
+
+    var compareMatch = text.match(
+      /^compare\s+(.+?)\s+and\s+(.+)$/i
+    );
+
+    if (compareMatch) {
+
+      return {
+        emotion: "reasoning",
+        response: window.ZCReasoning.compare(
+          compareMatch[1].trim(),
+          compareMatch[2].trim()
+        ).response
+      };
+
+    }
+
+
+    // REASONING COMMAND
+
+    var reasonMatch = text.match(
+      /^(?:reason about|analyze|analyse|think through)\s+(.+)$/i
+    );
+
+    if (reasonMatch) {
+
+      return {
+        emotion: "reasoning",
+        response: window.ZCReasoning.analyze(
+          reasonMatch[1].trim()
+        ).response
+      };
+
+    }
+
+
+    // KNOWLEDGE SEARCH
+
+    var knowledgeMatch = text.match(
+      /^(?:what does|what is|explain|tell me about)\s+(.+?)(?:\s+mean)?\??$/i
+    );
+
+    if (knowledgeMatch) {
+
+      var question = knowledgeMatch[1].trim();
+
+      var results = window.ZCLearning.search(question);
+
+      var memoryResults = window.ZCMemory.getAll();
+
+      var matchingMemories = memoryResults.filter(
+        function(item) {
+
+          return item.toLowerCase().indexOf(
+            question.toLowerCase()
+          ) !== -1;
+
+        }
+      );
+
+      var answers = results.map(function(item) {
+
+        return item.topic + " means " + item.information;
+
+      });
+
+      answers = answers.concat(matchingMemories);
+
+      return {
+        emotion: "knowledge",
+        response: answers.length
+          ? answers.join("; ")
+          : "I haven't learned that yet. You can teach me."
+      };
+
+    }
+
+
+    // DEFAULT EMOTIONAL RESPONSE
+
+    return window.ZCEmotionCore.understand(text);
+
+  }
+
+};
+
+
+// =====================================
+// ZC CHAT INTERFACE
+// =====================================
+
+function talk() {
+
+  var input = document.getElementById("message");
+
+  var reply = document.getElementById("reply");
+
+  var message = input.value.trim();
+
+  if (!message) {
+
+    reply.innerText = "Please type a message first.";
+
+    return;
+
+  }
+
+  try {
+
+    var result = window.ZCBrain.process(message);
+
+    reply.innerText =
+      "ZC (" + result.emotion + "): " +
+      result.response;
+
+  } catch (error) {
+
+    reply.innerText =
+      "ZC encountered an error. Please try again.";
+
+    console.error(error);
+
+  }
+
+  input.value = "";
+
+}
+
+
+// =====================================
+// ZC CAPABILITIES DISPLAY
+// =====================================
+
+function showCapabilities() {
+
+  var reply = document.getElementById("reply");
+
+  reply.innerText =
+    "ZC INTELLIGENCE CAPABILITIES\n\n" +
+    "1. Central Brain\n" +
+    "2. Local Memory\n" +
+    "3. Learning and Knowledge Retrieval\n" +
+    "4. Basic Reasoning and Comparison\n" +
+    "5. Emotion Recognition Prototype\n" +
+    "6. Specialist Agent Architecture\n\n" +
+    "Future development: Cloud AI, Voice Intelligence, Translation, Advanced Reasoning, Security Infrastructure and Global Specialist Divisions.";
+
+}
+
+
+// =====================================
+// ENTER KEY SUPPORT
+// =====================================
+
+document.getElementById("message").addEventListener(
+  "keydown",
+  function(event) {
+
+    if (event.key === "Enter") {
+      talk();
+    }
+
+  }
+);
+
+</script>
 
 </body>
 </html>
