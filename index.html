@@ -1009,44 +1009,47 @@ refreshRecords();
   };
 
 
-  window.ZCAgents.coordinate = function (task) {
 
-    if (typeof task !== "string" || !task.trim()) {
-      return {
-        agent: "none",
-        response: "ZC Coordinator: Please provide a task."
-      };
-    }
+window.ZCAgents.coordinate = function (task) {
 
-    const message = task.trim();
-    const lower = message.toLowerCase();
-
-    let selectedAgent = "research";
-
-    if (
-      /teach|learn|lesson|student|school|education|explain|meaning|study/.test(lower)
-    ) {
-      selectedAgent = "education";
-    } else if (
-      /business|company|customer|marketing|product|profit|startup|launch/.test(lower)
-    ) {
-      selectedAgent = "business";
-    } else if (
-      /code|program|software|computer|website|technology|bug|html|javascript/.test(lower)
-    ) {
-      selectedAgent = "technology";
-    }
-
-    const response = window.ZCAgents.process(
-      selectedAgent,
-      message
-    );
-
+  if (typeof task !== "string" || !task.trim()) {
     return {
-      agent: selectedAgent,
-      response: response
+      agent: "none",
+      response: "ZC Coordinator: Please provide a task."
     };
+  }
+
+  const message = task.trim();
+  const lower = message.toLowerCase();
+
+  let selectedAgent = "research";
+
+  if (
+    /what does|what is|who is|define|meaning of|explain|teach|learn|lesson|student|school|education|study/.test(lower)
+  ) {
+    selectedAgent = "education";
+
+  } else if (
+    /business|company|customer|marketing|product|profit|startup|launch/.test(lower)
+  ) {
+    selectedAgent = "business";
+
+  } else if (
+    /code|program|software|computer|website|technology|bug|html|javascript/.test(lower)
+  ) {
+    selectedAgent = "technology";
+  }
+
+  const response = window.ZCAgents.process(
+    selectedAgent,
+    message
+  );
+
+  return {
+    agent: selectedAgent,
+    response: response
   };
+};
 
   
   if (window.ZCCoreIntelligence) {
