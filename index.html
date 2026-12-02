@@ -856,6 +856,228 @@ refreshRecords();
 
 })();
 </script>
+
+<script>
+(function () {
+  "use strict";
+
+  if (window.ZCAgents) {
+    console.log("ZC Agents already exist.");
+    return;
+  }
+
+  window.ZCAgents = {
+
+    research: {
+      name: "ZC Research Agent",
+      role: "Research and information analysis",
+      status: "ACTIVE"
+    },
+
+    education: {
+      name: "ZC Education Agent",
+      role: "Teaching and learning support",
+      status: "ACTIVE"
+    },
+
+    business: {
+      name: "ZC Business Agent",
+      role: "Business planning and strategy",
+      status: "ACTIVE"
+    },
+
+    technology: {
+      name: "ZC Technology Agent",
+      role: "Programming and technology support",
+      status: "ACTIVE"
+    },
+
+    list: function () {
+      return [
+        this.research,
+        this.education,
+        this.business,
+        this.technology
+      ];
+    }
+
+  };
+
+  window.ZCAgents.process = function (agentName, task) {
+
+    const validAgents = [
+      "research",
+      "education",
+      "business",
+      "technology"
+    ];
+
+    if (!validAgents.includes(agentName)) {
+      return "ZC Agent: Unknown specialist agent.";
+    }
+
+    if (typeof task !== "string" || !task.trim()) {
+      return "ZC Agent: Please provide a task.";
+    }
+
+    const message = task.trim();
+
+    if (agentName === "research") {
+
+      if (window.ZCReasoningCore &&
+          typeof window.ZCReasoningCore.process === "function") {
+        return window.ZCReasoningCore.process(
+          "reason about " + message
+        );
+      }
+
+      return "ZC Research Agent: Research request received: " + message;
+    }
+
+    if (agentName === "education") {
+
+      if (window.ZCBrain &&
+          typeof window.ZCBrain.process === "function") {
+        return window.ZCBrain.process(message);
+      }
+
+      return "ZC Education Agent: Learning request received: " + message;
+    }
+
+    if (agentName === "business") {
+
+      return [
+        "ZC BUSINESS AGENT REPORT",
+        "",
+        "Topic: " + message,
+        "",
+        "OBJECTIVE",
+        "Clarify the business goal.",
+        "",
+        "CUSTOMERS",
+        "Identify the target customers and their needs.",
+        "",
+        "RESOURCES",
+        "Estimate costs, people and time.",
+        "",
+        "RISKS",
+        "Examine financial, legal and operational risks.",
+        "",
+        "NEXT STEPS",
+        "Prepare a realistic business action plan."
+      ].join("\n");
+    }
+
+    if (agentName === "technology") {
+
+      return [
+        "ZC TECHNOLOGY AGENT REPORT",
+        "",
+        "Task: " + message,
+        "",
+        "REQUIREMENTS",
+        "Clarify what the technology must achieve.",
+        "",
+        "DESIGN",
+        "Identify suitable tools and technologies.",
+        "",
+        "IMPLEMENTATION",
+        "Plan the development process.",
+        "",
+        "TESTING",
+        "Check functionality, reliability and security.",
+        "",
+        "NEXT STEPS",
+        "Document and improve the technical solution."
+      ].join("\n");
+    }
+
+  };
+
+
+  window.ZCAgents.coordinate = function (task) {
+
+    if (typeof task !== "string" || !task.trim()) {
+      return {
+        agent: "none",
+        response: "ZC Coordinator: Please provide a task."
+      };
+    }
+
+    const message = task.trim();
+    const lower = message.toLowerCase();
+
+    let selectedAgent = "research";
+
+    if (
+      /teach|learn|lesson|student|school|education|explain|meaning|study/.test(lower)
+    ) {
+      selectedAgent = "education";
+    } else if (
+      /business|company|customer|marketing|product|profit|startup|launch/.test(lower)
+    ) {
+      selectedAgent = "business";
+    } else if (
+      /code|program|software|computer|website|technology|bug|html|javascript/.test(lower)
+    ) {
+      selectedAgent = "technology";
+    }
+
+    const response = window.ZCAgents.process(
+      selectedAgent,
+      message
+    );
+
+    return {
+      agent: selectedAgent,
+      response: response
+    };
+  };
+
+  
+  if (window.ZCCoreIntelligence) {
+
+    window.ZCCoreIntelligence.delegate = function (task) {
+
+      return window.ZCAgents.coordinate(task);
+
+    };
+
+    window.ZCCoreIntelligence.getAgents = function () {
+
+      return window.ZCAgents.list();
+
+    };
+
+  }
+
+  window.ZCAgents.getStatus = function () {
+
+    return {
+      system: "ZC Multi-Agent Intelligence",
+      status: "ACTIVE",
+      totalAgents: this.list().length,
+      agents: this.list().map(function (agent) {
+        return {
+          name: agent.name,
+          role: agent.role,
+          status: agent.status
+        };
+      }),
+      coordinator: typeof this.coordinate === "function",
+      taskProcessing: typeof this.process === "function"
+    };
+
+  };
+
+
+  
+  console.log("ZC Multi-Agent System initialized.");
+
+})();
+</script>
 </body>
 </html>
+
+
 
