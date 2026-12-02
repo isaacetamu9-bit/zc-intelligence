@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ZC Intelligence</title>
+
   <style>
     body {
       margin: 0;
@@ -14,6 +15,7 @@
       font-family: Arial, sans-serif;
       text-align: center;
     }
+
     .container {
       max-width: 600px;
       margin: 70px auto;
@@ -21,7 +23,9 @@
       background: #10243d;
       border-radius: 14px;
     }
+
     h1 { color: #55c8ff; }
+
     input {
       box-sizing: border-box;
       width: 100%;
@@ -32,6 +36,7 @@
       color: white;
       font-size: 16px;
     }
+
     button {
       margin-top: 12px;
       padding: 12px 30px;
@@ -42,6 +47,7 @@
       font-size: 16px;
       cursor: pointer;
     }
+
     #reply {
       margin-top: 22px;
       padding: 15px;
@@ -51,6 +57,7 @@
       line-height: 1.5;
       text-align: left;
     }
+
     .note {
       color: #a9bfd4;
       font-size: 12px;
@@ -58,6 +65,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <div class="container">
@@ -73,20 +81,32 @@
   </div>
 
   <script>
+
+    // ZC MEMORY SYSTEM
     window.ZCMemory = {
       key: "zc_memory",
 
       save: function(note) {
         if (!note) return false;
+
         var memories = this.getAll();
         memories.push(note);
-        localStorage.setItem(this.key, JSON.stringify(memories));
+
+        localStorage.setItem(
+          this.key,
+          JSON.stringify(memories)
+        );
+
         return true;
       },
 
       getAll: function() {
         try {
-          return JSON.parse(localStorage.getItem(this.key)) || [];
+          var saved = JSON.parse(
+            localStorage.getItem(this.key)
+          );
+
+          return Array.isArray(saved) ? saved : [];
         } catch (error) {
           return [];
         }
@@ -97,29 +117,108 @@
       }
     };
 
+
+    // ZC LEARNING SYSTEM
+    window.ZCLearning = {
+      knowledge: [],
+
+      learn: function(topic, information) {
+        if (!topic || !information) return false;
+
+        var existing = this.knowledge.find(function(item) {
+          return item.topic.toLowerCase() === topic.toLowerCase();
+        });
+
+        if (existing) {
+          existing.information = information;
+        } else {
+          this.knowledge.push({
+            topic: topic,
+            information: information
+          });
+        }
+
+        localStorage.setItem(
+          "zc_knowledge",
+          JSON.stringify(this.knowledge)
+        );
+
+        return true;
+      },
+
+      load: function() {
+        try {
+          var saved = JSON.parse(
+            localStorage.getItem("zc_knowledge")
+          ) || [];
+
+          this.knowledge = saved.filter(function(item) {
+            return item &&
+              typeof item.topic === "string" &&
+              typeof item.information === "string";
+          });
+
+        } catch (error) {
+          this.knowledge = [];
+        }
+      },
+
+      search: function(topic) {
+        var query = topic.toLowerCase().trim();
+
+        if (!query) return [];
+
+        var words = query.split(/\s+/);
+
+        return this.knowledge.filter(function(item) {
+          var combined = (
+            item.topic + " " + item.information
+          ).toLowerCase();
+
+          return combined.includes(query) ||
+            words.some(function(word) {
+              return word.length > 2 &&
+                combined.includes(word);
+            });
+        });
+      }
+    };
+
+
+    // LOAD PREVIOUSLY LEARNED KNOWLEDGE
+    window.ZCLearning.load();
+
+
+    // ZC EMOTION CORE
     window.ZCEmotionCore = {
       understand: function(message) {
         var text = message.toLowerCase();
 
-        if (text.indexOf("sad") !== -1 ||
-            text.indexOf("depressed") !== -1 ||
-            text.indexOf("lonely") !== -1) {
+        if (
+          text.includes("sad") ||
+          text.includes("depressed") ||
+          text.includes("lonely")
+        ) {
           return {
             emotion: "sadness",
             response: "I'm here with you. You don't have to face everything alone. Tell me what's troubling you."
           };
         }
 
-        if (text.indexOf("happy") !== -1 ||
-            text.indexOf("excited") !== -1) {
+        if (
+          text.includes("happy") ||
+          text.includes("excited")
+        ) {
           return {
             emotion: "happiness",
             response: "That's wonderful! I am glad to hear that. Tell me more."
           };
         }
 
-        if (text.indexOf("angry") !== -1 ||
-            text.indexOf("furious") !== -1) {
+        if (
+          text.includes("angry") ||
+          text.includes("furious")
+        ) {
           return {
             emotion: "anger",
             response: "I can hear that you're upset. Take your time and tell me what happened."
@@ -133,73 +232,120 @@
       }
     };
 
+
+    // ZC BRAIN
     window.ZCBrain = {
       process: function(message) {
         var text = message.trim();
-var learnMatch = text.match(/^learn that (.+?) means (.+)$/i);
 
-if (learnMatch) {
-  window.ZCLearning.learn(
-    learnMatch[1].trim(),
-    learnMatch[2].trim()
-  );
+        // LEARNING COMMAND
+        var learnMatch = text.match(
+          /^learn that (.+?) means (.+)$/i
+        );
 
-  return {
-    emotion: "learning",
-    response: "I have learned that " +
-      learnMatch[1] + " means " + learnMatch[2]
-  };
-}
+        if (learnMatch) {
+          window.ZCLearning.learn(
+            learnMatch[1].trim(),
+            learnMatch[2].trim()
+          );
 
-var knowledgeMatch = text.match(
-  /^(?:what does|what is|explain|tell me about)\s+(.+?)(?:\s+mean)?\??$/i
-);
+          return {
+            emotion: "learning",
+            response: "I have learned that " +
+              learnMatch[1] + " means " +
+              learnMatch[2]
+          };
+        }
 
-if (knowledgeMatch) {
-  var question = knowledgeMatch[1].trim();
-  var results = window.ZCLearning.search(question);
 
-  return {
-    emotion: "knowledge",
-    response: results.length
-      ? results.map(function(item) {
-          return item.topic + " means " + item.information;
-        }).join("; ")
-      : "I haven't learned that yet. You can teach me."
-  };
-}   var rememberMatch = text.match(/^remember that\s+(.+)/i);
+        // MEMORY COMMAND
+        var rememberMatch = text.match(
+          /^remember that\s+(.+)/i
+        );
 
         if (rememberMatch) {
           window.ZCMemory.save(rememberMatch[1]);
+
           return {
             emotion: "memory",
             response: "I have saved that in this browser's memory."
           };
         }
 
-        if (/what do you remember|show my memories|list memories|recall memories/i.test(text)) {
+
+        // RECALL MEMORY
+        if (
+          /what do you remember|show my memories|list memories|recall memories/i.test(text)
+        ) {
           var memories = window.ZCMemory.getAll();
 
           return {
             emotion: "memory",
             response: memories.length
-              ? "Here is what I remember: " + memories.join("; ")
+              ? "Here is what I remember: " +
+                memories.join("; ")
               : "I don't have any saved memories yet."
           };
         }
 
-        if (/forget everything|forget all|clear memories/i.test(text)) {
+
+        // CLEAR MEMORY
+        if (
+          /forget everything|forget all|clear memories/i.test(text)
+        ) {
           window.ZCMemory.clear();
+
           return {
             emotion: "memory",
             response: "Your saved browser memories have been cleared."
           };
         }
 
+
+        // KNOWLEDGE SEARCH
+        var knowledgeMatch = text.match(
+          /^(?:what does|what is|explain|tell me about)\s+(.+?)(?:\s+mean)?\??$/i
+        );
+
+        if (knowledgeMatch) {
+          var question = knowledgeMatch[1]
+            .trim()
+            .toLowerCase();
+
+          var results = window.ZCLearning.search(question);
+
+          var memoryResults = window.ZCMemory.getAll();
+
+          var matchingMemories = memoryResults.filter(
+            function(item) {
+              return item.toLowerCase().includes(question);
+            }
+          );
+
+          var knowledgeAnswers = results.map(function(item) {
+            return item.topic + " means " + item.information;
+          });
+
+          var allAnswers = knowledgeAnswers.concat(
+            matchingMemories
+          );
+
+          return {
+            emotion: "knowledge",
+            response: allAnswers.length
+              ? allAnswers.join("; ")
+              : "I haven't learned that yet. You can teach me."
+          };
+        }
+
+
+        // DEFAULT EMOTION RESPONSE
         return window.ZCEmotionCore.understand(text);
       }
     };
 
+
+    // ZC CHAT INTERFACE
     function talk() {
       var input = document.getElementById("message");
       var reply = document.getElementById("reply");
@@ -212,97 +358,33 @@ if (knowledgeMatch) {
 
       try {
         var result = window.ZCBrain.process(message);
-        reply.innerText = "ZC (" + result.emotion + "): " + result.response;
+
+        reply.innerText =
+          "ZC (" + result.emotion + "): " +
+          result.response;
+
       } catch (error) {
-        reply.innerText = "ZC encountered an error. Please try again.";
+        reply.innerText =
+          "ZC encountered an error. Please try again.";
+
+        console.error(error);
       }
 
       input.value = "";
     }
 
-    document.getElementById("message").addEventListener("keydown", function(event) {
-      if (event.key === "Enter") {
-        talk();
+
+    // ENTER KEY SUPPORT
+    document.getElementById("message").addEventListener(
+      "keydown",
+      function(event) {
+        if (event.key === "Enter") {
+          talk();
+        }
       }
-    });
+    );
+
   </script>
-<script>
-window.ZCLearning = {
-  knowledge: [],
 
- learn: function(topic, information) {
-  if (!topic || !information) return false;
-
-  var existing = this.knowledge.find(function(item) {
-    return item.topic.toLowerCase() === topic.toLowerCase();
-  });
-
-  if (existing) {
-    existing.information = information;
-  } else {
-    this.knowledge.push({
-      topic: topic,
-      information: information
-    });
-  }
-
-  localStorage.setItem(
-    "zc_knowledge",
-    JSON.stringify(this.knowledge)
-  );
-
-  return true;
-},
-  load: function() {
-    try {
-    var savedKnowledge =
-  JSON.parse(localStorage.getItem("zc_knowledge")) || [];
-
-this.knowledge = [];
-
-for (var i = 0; i < savedKnowledge.length; i++) {
-  var item = savedKnowledge[i];
-
-  var existing = this.knowledge.find(function(entry) {
-    return entry.topic.toLowerCase() === item.topic.toLowerCase();
-  });
-
-  if (existing) {
-    existing.information = item.information;
-  } else {
-    this.knowledge.push(item);
-  }
-}
-
-localStorage.setItem(
-  "zc_knowledge",
-  JSON.stringify(this.knowledge)
-);
-    } catch (error) {
-      this.knowledge = [];
-    }
-  },
-
-search: function(topic) {
-  var query = topic.toLowerCase().trim();
-
-  if (!query) return [];
-
-  var words = query.split(/\s+/);
-
-  return this.knowledge.filter(function(item) {
-    var savedTopic = item.topic.toLowerCase();
-    var savedInfo = item.information.toLowerCase();
-    var combined = savedTopic + " " + savedInfo;
-
-    return combined.includes(query) ||
-      words.some(function(word) {
-        return word.length > 2 && combined.includes(word);
-      });
-  });
-}};
-
-window.ZCLearning.load();
-</script>
 </body>
 </html>
