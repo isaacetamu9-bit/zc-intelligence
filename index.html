@@ -1,948 +1,827 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071426">
-  <title>ZC Intelligence | Zenith Core</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 18px;
-      background: #071426;
-      color: #edf6ff;
-      font-family: Arial, sans-serif;
-    }
-
-    .container {
-      max-width: 760px;
-      margin: 35px auto;
-      padding: 24px;
-      background: #10243d;
-      border: 1px solid #244765;
-      border-radius: 15px;
-    }
-
-    h1 {
-      color: #55c8ff;
-      text-align: center;
-      margin-bottom: 5px;
-    }
-
-    .tagline {
-      color: #a9bfd4;
-      text-align: center;
-      font-size: 13px;
-    }
-
-    .status {
-      margin: 22px 0;
-      padding: 13px;
-      background: #071426;
-      border-radius: 9px;
-      color: #55c8ff;
-      text-align: center;
-      font-size: 13px;
-    }
-
-    .section-title {
-      color: #55c8ff;
-      margin-top: 25px;
-      font-size: 16px;
-    }
-
-    .modules {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .module {
-      background: #0a1b30;
-      border: 1px solid #244765;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 13px;
-    }
-
-    .module strong {
-      display: block;
-      margin-bottom: 5px;
-      color: #55c8ff;
-    }
-
-    .module small {
-      color: #a9bfd4;
-    }
-
-    .input-area {
-      margin-top: 25px;
-    }
-
-    input {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #42617e;
-      border-radius: 8px;
-      background: #071426;
-      color: white;
-      font-size: 16px;
-    }
-
-    button {
-      padding: 12px 20px;
-      margin-top: 10px;
-      border: 0;
-      border-radius: 8px;
-      background: #168bd0;
-      color: white;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #0878b9;
-    }
-
-    .secondary {
-      background: #244765;
-    }
-
-    #reply {
-      margin-top: 18px;
-      padding: 16px;
-      min-height: 65px;
-      background: #071426;
-      border: 1px solid #244765;
-      border-radius: 9px;
-      line-height: 1.6;
-      overflow-wrap: anywhere;
-    }
-
-    .help {
-      color: #a9bfd4;
-      font-size: 12px;
-      line-height: 1.8;
-    }
-
-    .footer {
-      text-align: center;
-      color: #7896b3;
-      font-size: 11px;
-      margin-top: 25px;
-    }
-
-    @media (max-width: 480px) {
-      .modules {
-        grid-template-columns: 1fr;
-      }
-
-      .container {
-        padding: 16px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>ZC Intelligence | Zenith Core</title>
+<style>
+:root{--bg:#071426;--panel:#10243d;--panel2:#0a1b30;--line:#244765;--blue:#55c8ff;--muted:#a9bfd4;--white:#edf6ff;--green:#69d6a4;--gold:#f2c879}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--white);font-family:Arial,sans-serif;line-height:1.55}
+.container{max-width:1100px;margin:20px auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+header{text-align:center;padding:12px 8px 18px}
+h1{color:var(--blue);font-size:30px;margin:0 0 4px;letter-spacing:1px}
+.tagline{color:var(--muted);margin:0;font-size:14px}
+.status{margin:18px auto;padding:10px 14px;max-width:520px;background:var(--bg);border:1px solid var(--line);border-radius:9px;color:var(--green);font-size:13px;text-align:center}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}
+button{border:0;border-radius:8px;padding:10px 14px;background:#168bd0;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#0878b9}
+button.secondary{background:#244765}
+button.secondary:hover{background:#315b7c}
+button.active{outline:2px solid var(--blue);background:#0878b9}
+.section{display:none;margin-top:18px}
+.section.active{display:block}
+h2{font-size:21px;color:var(--blue);margin:8px 0 12px}
+h3{font-size:16px;color:var(--blue);margin:20px 0 8px}
+p{margin:8px 0}
+.muted,.small{color:var(--muted)}
+.small{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card strong{display:block;color:var(--blue);margin-bottom:5px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:2px 8px;font-size:11px;color:var(--gold);margin:3px 3px 3px 0}
+input,textarea{width:100%;padding:13px;border:1px solid #42617e;border-radius:8px;background:var(--bg);color:white;font-size:15px}
+textarea{min-height:80px;resize:vertical}
+#reply{margin-top:14px;padding:15px;min-height:75px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:9px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.list{padding-left:20px}
+.list li{margin:6px 0}
+.notice{padding:12px;background:#172c42;border-left:3px solid var(--gold);border-radius:6px;color:#e6edf5;margin:12px 0}
+.good{color:var(--green)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}
+th{color:var(--blue);background:var(--panel2)}
+footer{text-align:center;color:#7896b3;font-size:11px;margin:25px 0 5px}
+@media(max-width:560px){body{padding:7px}.container{padding:13px;margin:5px auto}h1{font-size:24px}nav button{flex:1 1 42%}}
+</style>
 </head>
-
 <body>
+<div class="container">
+<header>
+<h1>ZC INTELLIGENCE</h1>
+<p class="tagline">ZENITH CORE — The intelligence at the centre of limitless possibilities.</p>
+<div class="status" id="systemStatus">ZC CORE ONLINE — LOCAL DEVELOPMENT FOUNDATION</div>
+<p class="small">A global intelligence ecosystem connecting human knowledge, science and technology.</p>
+</header>
 
-  <div class="container">
+<nav aria-label="ZC sections">
+<button class="active" data-tab="home">Overview</button>
+<button class="secondary" data-tab="chat">Talk to ZC</button>
+<button class="secondary" data-tab="company">Company Plan</button>
+<button class="secondary" data-tab="divisions">Divisions</button>
+<button class="secondary" data-tab="roadmap">Roadmap</button>
+<button class="secondary" data-tab="governance">Security & Governance</button>
+<button class="secondary" data-tab="knowledge">Knowledge & Memory</button>
+</nav>
 
-    <h1>ZC INTELLIGENCE</h1>
+<section class="section active" id="home">
+<h2>Zenith Core — Global Intelligence Ecosystem</h2>
+<p>ZC's mission is to connect knowledge, people, research and useful technology through one coordinated intelligence platform. The long-term direction combines an all-in-one AI platform with a super AI operating-system concept and specialist tools for many fields.</p>
+<div class="grid">
+<div class="card"><strong>ZC Central Brain</strong>Coordinates commands and connects the available modules.<span class="tag">Prototype</span></div>
+<div class="card"><strong>ZC Memory</strong>Stores notes in this browser when local storage is available.<span class="tag">Local prototype</span></div>
+<div class="card"><strong>ZC Learning</strong>Stores facts entered by the user and retrieves matching information.<span class="tag">Local prototype</span></div>
+<div class="card"><strong>ZC Reasoning</strong>Creates structured reports from stored facts and identifies missing information.<span class="tag">Rule-based prototype</span></div>
+<div class="card"><strong>ZC Decision Core</strong>Organises options, benefits, risks and unknowns for a decision.<span class="tag">Rule-based prototype</span></div>
+<div class="card"><strong>ZC Specialist Network</strong>Defines the planned specialist divisions and their responsibilities.<span class="tag">Architecture plan</span></div>
+</div>
+<div class="notice"><strong>Development truth:</strong> This is a lightweight front-end foundation. It does not yet contain a trained AI model, cloud database, internet research engine, autonomous agents, real-time financial execution or enterprise security. Those require separately engineered services, testing and infrastructure.</div>
+<h3>Core principles</h3>
+<div class="grid">
+<div class="card"><strong>Knowledge with evidence</strong>Separate verified information, user-provided facts, assumptions and unknowns.</div>
+<div class="card"><strong>Human oversight</strong>High-impact decisions require qualified people and appropriate approval.</div>
+<div class="card"><strong>Privacy by design</strong>Collect only necessary information and provide clear controls.</div>
+<div class="card"><strong>Accessible technology</strong>Keep the interface lightweight and move demanding computation to secure cloud services when built.</div>
+</div>
+</section>
 
-    <p class="tagline">
-      Zenith Core — The intelligence at the centre
-      of limitless possibilities.
-    </p>
+<section class="section" id="chat">
+<h2>Talk to ZC</h2>
+<p class="muted">Try learning, remembering, reasoning, comparing, decision planning or asking about the company plan.</p>
+<input id="message" type="text" placeholder="Example: decide about launching a new product" autocomplete="off">
+<div class="actions">
+<button id="sendButton">Send message</button>
+<button class="secondary" id="capButton">Capabilities</button>
+<button class="secondary" id="helpButton">Command guide</button>
+</div>
+<div id="reply" aria-live="polite">ZC Intelligence is ready. Enter a command or question.</div>
+<h3>Example commands</h3>
+<div class="grid">
+<div class="card"><strong>Learn</strong><span class="small">learn that courage means being brave</span></div>
+<div class="card"><strong>Remember</strong><span class="small">remember that our mission is global intelligence</span></div>
+<div class="card"><strong>Reason</strong><span class="small">reason about courage</span></div>
+<div class="card"><strong>Compare</strong><span class="small">compare courage and confidence</span></div>
+<div class="card"><strong>Decision</strong><span class="small">decide about launching a new product</span></div>
+<div class="card"><strong>Departments</strong><span class="small">list divisions</span></div>
+</div>
+</section>
 
-    <div class="status">
-      ZC CORE ONLINE — DEVELOPMENT PROTOTYPE
-    </div>
+<section class="section" id="company">
+  <h2>ZC Company Plan</h2>
+<h3>1. Identity and purpose</h3>
+<p><strong>Company / platform:</strong> ZC Intelligence (Zenith Core)</p>
+<p><strong>Tagline:</strong> The intelligence at the centre of limitless possibilities.</p>
+<p><strong>Vision:</strong> Build a trusted global intelligence ecosystem connecting almost every field of human knowledge and technology.</p>
+<p><strong>Mission:</strong> Make useful intelligence, learning, research and specialist tools more accessible, while protecting people and supporting responsible innovation.</p>
+<h3>2. Strategic ambition</h3>
+<p>Develop an integrated AI platform and intelligent operating environment that can coordinate specialist tools and services across personal, educational, scientific, creative and industrial work. The ambition is to compete globally through quality, usefulness, safety, accessibility and continuous improvement; market leadership is a goal, not a guaranteed result.</p>
+<h3>3. Product ecosystem</h3>
+<div class="grid">
+<div class="card"><strong>ZC Core</strong>Conversation, reasoning, memory, learning, planning and user controls.</div>
+<div class="card"><strong>ZC Workspace</strong>Projects, documents, tasks, research and collaboration.</div>
+<div class="card"><strong>ZC Voice & Language</strong>Speech interaction, transcription, translation and multilingual communication.</div>
+<div class="card"><strong>ZC Creator</strong>Music, audio, image, video and creative production workflows.</div>
+<div class="card"><strong>ZC Education</strong>Tutoring, study plans, skills development and research support.</div>
+<div class="card"><strong>ZC Enterprise</strong>Business workflows, analytics, operations and approved integrations.</div>
+<div class="card"><strong>ZC Research</strong>Scientific literature support, experiment planning and evidence organisation.</div>
+<div class="card"><strong>ZC Agent Network</strong>Specialist agents operating within permissions, policies and human oversight.</div>
+</div>
+<h3>4. Users and markets</h3>
+<ul class="list">
+<li>Individuals and creators who need accessible digital tools.</li>
+<li>Students, teachers, researchers and educational institutions.</li>
+<li>Small businesses, entrepreneurs and professional teams.</li>
+<li>Developers and organisations integrating approved ZC services.</li>
+<li>Public-interest, environmental and humanitarian organisations, subject to appropriate safeguards.</li>
+</ul>
+<h3>5. Business model</h3>
+<ul class="list">
+<li><strong>Free tier:</strong> core access with clearly stated usage limits.</li>
+<li><strong>Paid tiers:</strong> higher limits, advanced tools and additional workspace features.</li>
+<li><strong>Organisation plans:</strong> administration, support, security controls and approved integrations.</li>
+<li><strong>Developer services:</strong> documented APIs and usage-based services when safely available.</li>
+</ul>
+<p class="small">Pricing, forecasts and launch dates should be decided after cost, market, legal and technical research. No revenue or profit is guaranteed.</p>
+<h3>6. Operating structure</h3>
+<div class="grid">
+<div class="card"><strong>Founder / Executive Leadership</strong>Vision, strategy, priorities, accountability and approved major decisions.</div>
+<div class="card"><strong>Product & Engineering</strong>Architecture, software, infrastructure, testing and reliability.</div>
+<div class="card"><strong>AI Research</strong>Models, evaluation, reasoning, data quality and specialist systems.</div>
+<div class="card"><strong>Security & Privacy</strong>Threat modelling, access control, incident response and privacy governance.</div>
+<div class="card"><strong>Operations & Finance</strong>Budgeting, procurement, service operations and financial controls.</div>
+<div class="card"><strong>Legal, Ethics & Compliance</strong>Regulatory review, contracts, safety policy and accountability.</div>
+<div class="card"><strong>Growth & Partnerships</strong>Customer research, communications, partnerships and support.</div>
+<div class="card"><strong>Specialist Divisions</strong>Domain experts and reviewed tools for each knowledge field.</div>
+</div>
+<h3>7. Success measures</h3>
+<ul class="list">
+<li>Reliability, uptime, response quality and independently tested safety.</li>
+<li>User satisfaction, accessibility and retention.</li>
+<li>Accuracy, evidence quality and transparent uncertainty.</li>
+<li>Privacy incidents, security findings and remediation time.</li>
+<li>Cost per useful task and sustainable operating economics.</li>
+<li>Educational, creative, business and public-interest outcomes.</li>
+</ul>
+</section>
 
-    <h3 class="section-title">INTELLIGENCE SYSTEMS</h3>
+<section class="section" id="divisions">
+<h2>Global Specialist Divisions</h2>
+<p class="muted">These are planned organisational areas. Their appearance here does not mean specialist AI agents or professional services are already operational.</p>
+<div class="grid" id="divisionGrid"></div>
+</section>
 
-    <div class="modules">
+<section class="section" id="roadmap">
+<h2>Master Development Roadmap</h2>
+<div class="notice">The sequence is a planning framework, not a delivery promise. Each stage should pass testing, security and user review before expansion.</div>
+<table>
+<thead><tr><th>Stage</th><th>Focus</th><th>Completion evidence</th></tr></thead>
+<tbody>
+<tr><td>1. Foundation</td><td>Stable interface, central command routing, local memory, learning and basic reasoning.</td><td>Repeatable tests, error handling, backup/export and clear limitations.</td></tr>
+<tr><td>2. Decision & Workspace</td><td>Decision reports, projects, tasks, documents and structured workflows.</td><td>Users can manage projects and understand recommendations and risks.</td></tr>
+<tr><td>3. Secure Backend</td><td>Authentication, server-side APIs, encrypted transport, protected databases, logs and backups.</td><td>Threat model, security testing, access review and recovery drills.</td></tr>
+<tr><td>4. Cloud AI</td><td>Connect an appropriately selected AI model through a secure server, not exposed browser keys.</td><td>Evaluation, cost controls, privacy review and reliable fallback.</td></tr>
+<tr><td>5. Voice & Languages</td><td>Speech input/output, transcription, translation and language quality.</td><td>Consent, language testing, accessibility and data controls.</td></tr>
+<tr><td>6. Specialist Agents</td><td>Domain-specific tools with scoped permissions and reviewed sources.</td><td>Agent evaluations, audit trails, human approval and safe failure modes.</td></tr>
+<tr><td>7. Creator & Enterprise</td><td>Creative workflows, business tools, approved integrations and collaboration.</td><td>Copyright, permissions, privacy and reliability checks.</td></tr>
+<tr><td>8. Global Scale</td><td>Regional infrastructure, localisation, partnerships and operational support.</td><td>Compliance, disaster recovery, independent audits and sustainable costs.</td></tr>
+</tbody></table>
+<h3>Immediate engineering priorities</h3>
+<ol class="list">
+<li>Keep the current prototype stable and preserve user data.</li>
+<li>Separate the interface, core logic and future server services.</li>
+<li>Add automated tests for learning, memory, reasoning and decision commands.</li>
+<li>Design secure accounts, cloud storage and recovery before storing sensitive user data.</li>
+<li>Build one specialist workflow at a time and evaluate it before expanding.</li>
+</ol>
+</section>
 
-      <div class="module">
-        <strong>ZC Brain</strong>
-        <small>Central processing system</small>
-      </div>
+<section class="section" id="governance">
+  <h2>Security, Privacy & Governance</h2>
+<h3>1. Security architecture</h3>
+<ul class="list">
+<li><strong>Identity and access:</strong> secure authentication, role-based permissions and multi-factor authentication where appropriate.</li>
+<li><strong>Data protection:</strong> encryption in transit and at rest, controlled access and secure key management.</li>
+<li><strong>Infrastructure:</strong> hardened servers, secure deployment, patching, monitoring and network protection.</li>
+<li><strong>Application security:</strong> input validation, output handling, dependency checks and protection against common web attacks.</li>
+<li><strong>Backups and recovery:</strong> encrypted backups, tested restoration and documented disaster recovery.</li>
+<li><strong>Monitoring:</strong> security alerts, audit trails and an incident-response process.</li>
+</ul>
 
-      <div class="module">
-        <strong>ZC Memory</strong>
-        <small>Local information storage</small>
-      </div>
+<h3>2. Advanced security research</h3>
+<ul class="list">
+<li>Explore deception systems and honeypots to detect unauthorised activity in controlled environments.</li>
+<li>Research post-quantum cryptography and prepare for future cryptographic transitions.</li>
+<li>Design lost-device recovery with identity verification, revocation and privacy protection.</li>
+<li>Keep administrator recovery procedures separate from ordinary user accounts.</li>
+<li>Conduct independent penetration tests and security audits before major releases.</li>
+</ul>
 
-      <div class="module">
-        <strong>ZC Learning</strong>
-        <small>Knowledge acquisition</small>
-      </div>
+<h3>3. Privacy principles</h3>
+<ul class="list">
+<li>Collect only information necessary for a clearly stated purpose.</li>
+<li>Explain what is stored, where it is stored and how long it is retained.</li>
+<li>Provide appropriate access, export, correction and deletion controls.</li>
+<li>Protect personal information and restrict internal access.</li>
+<li>Obtain consent before sensitive recording, voice cloning or use of personal content.</li>
+</ul>
 
-      <div class="module">
-        <strong>ZC Reasoning</strong>
-        <small>Basic analysis and comparison</small>
-      </div>
+<h3>4. Responsible intelligence</h3>
+<ul class="list">
+<li>Clearly distinguish facts, assumptions, predictions and opinions.</li>
+<li>Do not present uncertain output as verified truth.</li>
+<li>Require qualified professional oversight in medicine, law and other high-impact fields.</li>
+<li>Use human approval for consequential financial, safety and infrastructure decisions.</li>
+<li>Test systems for bias, misuse, harmful failures and reliability.</li>
+</ul>
 
-      <div class="module">
-        <strong>ZC Emotion Core</strong>
-        <small>Emotional expression recognition</small>
-      </div>
+<h3>5. Governance and accountability</h3>
+<p>ZC should establish written policies for privacy, security, data retention, acceptable use, safety reviews, intellectual property, regulatory compliance, complaints and incident reporting.</p>
+<p>Founder and investor responsibilities, decision rights and financial oversight should be documented clearly as the organisation grows.</p>
 
-      <div class="module">
-        <strong>ZC Agent Architecture</strong>
-        <small>Foundation for specialist agents</small>
-      </div>
+<div class="notice">
+<strong>Current prototype warning:</strong> Browser localStorage is not an encrypted vault. Do not store passwords, identity documents, banking details, recovery secrets or confidential business information in this prototype. A real security system requires a properly designed backend and independent testing.
+</div>
+</section>
 
-    </div>
+<section class="section" id="knowledge">
+<h2>Knowledge & Memory Centre</h2>
+<p>Manage the learning and memory stored by this browser prototype.</p>
 
-    <h3 class="section-title">TALK TO ZC</h3>
+<div class="grid">
+<div class="card"><strong>Stored knowledge</strong><span id="knowledgeCount">0</span> learned facts</div>
+<div class="card"><strong>Saved memories</strong><span id="memoryCount">0</span> memory notes</div>
+</div>
 
-    <div class="input-area">
+<h3>Learning records</h3>
+<div id="knowledgeList" class="card">No learned facts yet.</div>
 
-      <input
-        id="message"
-        type="text"
-        placeholder="Ask ZC something..."
-        autocomplete="off"
-      >
+<h3>Memory records</h3>
+<div id="memoryList" class="card">No saved memories yet.</div>
 
-      <button onclick="talk()">SEND MESSAGE</button>
+<div class="actions">
+<button id="refreshData">Refresh records</button>
+<button class="secondary" id="exportData">Export my data</button>
+</div>
 
-      <button class="secondary" onclick="showCapabilities()">
-        CAPABILITIES
-      </button>
+<div class="notice">
+This data belongs to this browser's local storage. Clearing browser data or changing devices may remove access to it. Export important information and keep the exported file somewhere safe.
+</div>
+</section>
 
-    </div>
-
-    <div id="reply">
-      ZC Intelligence is ready to listen.
-    </div>
-
-    <h3 class="section-title">COMMAND GUIDE</h3>
-
-    <div class="help">
-      Learn: learn that courage means being brave
-
-      <br>
-
-      Remember: remember that my project is ZC Intelligence
-
-      <br>
-
-      Recall: what do you remember
-
-      <br>
-
-      Knowledge: what does courage mean
-
-      <br>
-
-      Reason: reason about courage
-
-      <br>
-
-      Compare: compare courage and confidence
-
-      <br>
-
-      Emotion: I am feeling happy
-
-    </div>
-
-    <p class="footer">
-      ZC INTELLIGENCE | ZENITH CORE
-      <br>
-      Global Intelligence Ecosystem — Development Phase
-    </p>
-
-  </div>
-
+<footer>
+ZC INTELLIGENCE — ZENITH CORE<br>
+The intelligence at the centre of limitless possibilities.<br>
+Local development prototype. Future capabilities require separate engineering and verification.
+</footer>
+</div>
 
 <script>
-
-// =====================================
-// ZC SECURITY FOUNDATION
-// =====================================
-
-window.ZCSecurity = {
-
-  storageAvailable: function() {
-    try {
-      var test = "__zc_test__";
-      localStorage.setItem(test, "1");
-      localStorage.removeItem(test);
-      return true;
-    } catch (error) {
-      return false;
-    }
-  },
-
-  save: function(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-      return true;
-    } catch (error) {
-      return false;
-    }
-  },
-
-  load: function(key, fallback) {
-    try {
-      var value = localStorage.getItem(key);
-
-      return value ? JSON.parse(value) : fallback;
-
-    } catch (error) {
-      return fallback;
-    }
-  }
-
-};
-
-
-// =====================================
-// ZC MEMORY CORE
-// =====================================
-
-window.ZCMemory = {
-
-  key: "zc_memory",
-
-  save: function(note) {
-
-    if (!note) return false;
-
-    var memories = this.getAll();
-
-    memories.push(note);
-
-    return window.ZCSecurity.save(
-      this.key,
-      memories
-    );
-
-  },
-
-  getAll: function() {
-
-    var memories = window.ZCSecurity.load(
-      this.key,
-      []
-    );
-
-    return Array.isArray(memories) ? memories : [];
-
-  },
-
-  clear: function() {
-
-    try {
-      localStorage.removeItem(this.key);
-      return true;
-    } catch (error) {
-      return false;
-    }
-
-  }
-
-};
-
-
-// =====================================
-// ZC LEARNING CORE
-// =====================================
-
-window.ZCLearning = {
-
-  knowledge: [],
-
-  learn: function(topic, information) {
-
-    if (!topic || !information) return false;
-
-    topic = topic.trim();
-    information = information.trim();
-
-    var existing = this.knowledge.find(function(item) {
-
-      return item.topic.toLowerCase() ===
-        topic.toLowerCase();
-
-    });
-
-    if (existing) {
-
-      existing.information = information;
-
-    } else {
-
-      this.knowledge.push({
-        topic: topic,
-        information: information
-      });
-
-    }
-
-    return window.ZCSecurity.save(
-      "zc_knowledge",
-      this.knowledge
-    );
-
-  },
-
-  load: function() {
-
-    var saved = window.ZCSecurity.load(
-      "zc_knowledge",
-      []
-    );
-
-    if (!Array.isArray(saved)) {
-      this.knowledge = [];
-      return;
-    }
-
-    this.knowledge = saved.filter(function(item) {
-
-      return item &&
-        typeof item.topic === "string" &&
-        typeof item.information === "string";
-
-    });
-
-  },
-
-  search: function(topic) {
-
-    var query = topic.toLowerCase().trim();
-
-    if (!query) return [];
-
-    var words = query.split(/\s+/);
-
-    return this.knowledge.filter(function(item) {
-
-      var combined = (
-        item.topic + " " + item.information
-      ).toLowerCase();
-
-      return combined.indexOf(query) !== -1 ||
-        words.some(function(word) {
-
-          return word.length > 2 &&
-            combined.indexOf(word) !== -1;
-
-        });
-
-    });
-
-  }
-
-};
-
-
-// Load existing knowledge
-window.ZCLearning.load();
-
-
-// =====================================
-// ZC EMOTION CORE
-// =====================================
-
-window.ZCEmotionCore = {
-
-  understand: function(message) {
-
-    var text = message.toLowerCase();
-
-    if (
-      text.indexOf("sad") !== -1 ||
-      text.indexOf("depressed") !== -1 ||
-      text.indexOf("lonely") !== -1
-    ) {
-
-      return {
-        emotion: "sadness",
-        response:
-          "I'm here with you. You don't have to face everything alone. Tell me what's troubling you."
-      };
-
-    }
-
-    if (
-      text.indexOf("happy") !== -1 ||
-      text.indexOf("excited") !== -1
-    ) {
-
-      return {
-        emotion: "happiness",
-        response:
-          "That's wonderful! I am glad to hear that. Tell me more."
-      };
-
-    }
-
-    if (
-      text.indexOf("angry") !== -1 ||
-      text.indexOf("furious") !== -1
-    ) {
-
-      return {
-        emotion: "anger",
-        response:
-          "I can hear that you're upset. Take your time and tell me what happened."
-      };
-
-    }
-
-    if (
-      text.indexOf("afraid") !== -1 ||
-      text.indexOf("scared") !== -1 ||
-      text.indexOf("fear") !== -1
-    ) {
-
-      return {
-        emotion: "fear",
-        response:
-          "I understand that something may feel frightening. Let's work through it carefully."
-      };
-
-    }
-
-    return {
-      emotion: "neutral",
-      response:
-        "I'm listening. Tell me more."
-    };
-
-  }
-
-};
-
-
-// =====================================
-// ZC REASONING CORE
-// =====================================
-
-window.ZCReasoning = {
-
-  analyze: function(topic) {
-
-    var facts = window.ZCLearning.search(topic);
-
-    if (!facts.length) {
-
-      return {
-        status: "insufficient_information",
-        response:
-          "I don't have enough learned information about " +
-          topic +
-          " to reach a reliable conclusion. You can teach me more."
-      };
-
-    }
-
-    var explanation = facts.map(function(item, index) {
-
-      return "Fact " + (index + 1) + ": " +
-        item.topic + " means " + item.information;
-
-    });
-
-    return {
-      status: "analysis_complete",
-      response:
-        "REASONING REPORT\n\n" +
-        "Subject: " + topic +
-        "\n\n" +
-        explanation.join("\n") +
-        "\n\nAnalysis: These are the relevant facts currently stored in my knowledge system." +
-        "\n\nConclusion: My conclusion is limited to the information available. More evidence may be needed."
-    };
-
-  },
-
-  compare: function(first, second) {
-
-    var firstFacts = window.ZCLearning.search(first);
-    var secondFacts = window.ZCLearning.search(second);
-
-    if (!firstFacts.length || !secondFacts.length) {
-
-      return {
-        status: "insufficient_information",
-        response:
-          "I need learned information about both " +
-          first + " and " + second +
-          " before I can make a meaningful comparison."
-      };
-
-    }
-
-    var a = firstFacts.map(function(item) {
-      return item.topic + ": " + item.information;
-    });
-
-    var b = secondFacts.map(function(item) {
-      return item.topic + ": " + item.information;
-    });
-
-    return {
-      status: "comparison_complete",
-      response:
-        "COMPARISON REPORT\n\n" +
-        first + ":\n" + a.join("; ") +
-        "\n\n" +
-        second + ":\n" + b.join("; ") +
-        "\n\nAnalysis: Both subjects have been retrieved from ZC's learned knowledge. Further evidence is needed to establish which is better or more important."
-    };
-
-  }
-
-};
-
-
-// =====================================
-// ZC SPECIALIST AGENT FOUNDATION
-// =====================================
-
-window.ZCAgents = {
-
-  divisions: [
-
-    "Science and Engineering",
-    "Medicine and Biotechnology",
-    "Education and Research",
-    "Business and Finance",
-    "Agriculture and Food Systems",
-    "Climate and Environment",
-    "Space and Astronomy",
-    "Transport and Infrastructure",
-    "Law and Governance",
-    "Creative Arts and Media",
-    "Voice and Language Intelligence",
-    "Emergency and Humanitarian Innovation"
-
-  ],
-
-  status: "architecture_prototype",
-
-  list: function() {
-    return this.divisions;
-  }
-
-};
-
-
-// =====================================
-// ZC BRAIN — CENTRAL COMMAND SYSTEM
-// =====================================
-
-window.ZCBrain = {
-
-  name: "ZC Intelligence",
-
-  status: "online",
-
-  process: function(message) {
-
-    var text = message.trim();
-
-    if (!text) {
-
-      return {
-        emotion: "neutral",
-        response: "Please enter a message."
-      };
-
-    }
-
-
-    // LEARNING COMMAND
-
-    var learnMatch = text.match(
-      /^learn that (.+?) means (.+)$/i
-    );
-
-    if (learnMatch) {
-
-      var learned = window.ZCLearning.learn(
-        learnMatch[1],
-        learnMatch[2]
-      );
-
-      return {
-        emotion: "learning",
-        response: learned
-          ? "I have learned that " +
-            learnMatch[1] + " means " + learnMatch[2]
-          : "I could not save that knowledge. Please check browser storage."
-      };
-
-    }
-
-
-    // MEMORY COMMAND
-
-    var rememberMatch = text.match(
-      /^remember that\s+(.+)/i
-    );
-
-    if (rememberMatch) {
-
-      var saved = window.ZCMemory.save(
-        rememberMatch[1].trim()
-      );
-
-      return {
-        emotion: "memory",
-        response: saved
-          ? "I have saved that in this browser's memory."
-          : "I could not save that memory."
-      };
-
-    }
-
-
-    // RECALL MEMORY
-
-    if (
-      /what do you remember|show my memories|list memories|recall memories/i.test(text)
-    ) {
-
-      var memories = window.ZCMemory.getAll();
-
-      return {
-        emotion: "memory",
-        response: memories.length
-          ? "Here is what I remember: " +
-            memories.join("; ")
-          : "I don't have any saved memories yet."
-      };
-
-    }
-
-
-    // CLEAR MEMORY
-
-    if (
-      /forget everything|forget all|clear memories/i.test(text)
-    ) {
-
-      window.ZCMemory.clear();
-
-      return {
-        emotion: "memory",
-        response: "Your saved browser memories have been cleared."
-      };
-
-    }
-
-
-    // SHOW CAPABILITIES
-
-    if (
-      /what can you do|your capabilities|your abilities/i.test(text)
-    ) {
-
-      return {
-        emotion: "system",
-        response:
-          "I can learn information, search my learned knowledge, save and recall local memories, perform basic comparisons and structured analysis, and recognise some emotional expressions. My specialist divisions are currently development plans."
-      };
-
-    }
-
-
-    // LIST SPECIALIST DIVISIONS
-
-    if (
-      /list divisions|specialist divisions|your departments/i.test(text)
-    ) {
-
-      return {
-        emotion: "agents",
-        response:
-          "ZC's planned specialist divisions: " +
-          window.ZCAgents.list().join("; ")
-      };
-
-    }
-
-
-    // COMPARE TWO SUBJECTS
-
-    var compareMatch = text.match(
-      /^compare\s+(.+?)\s+and\s+(.+)$/i
-    );
-
-    if (compareMatch) {
-
-      return {
-        emotion: "reasoning",
-        response: window.ZCReasoning.compare(
-          compareMatch[1].trim(),
-          compareMatch[2].trim()
-        ).response
-      };
-
-    }
-
-
-    // REASONING COMMAND
-
-    var reasonMatch = text.match(
-      /^(?:reason about|analyze|analyse|think through)\s+(.+)$/i
-    );
-
-    if (reasonMatch) {
-
-      return {
-        emotion: "reasoning",
-        response: window.ZCReasoning.analyze(
-          reasonMatch[1].trim()
-        ).response
-      };
-
-    }
-
-
-    // KNOWLEDGE SEARCH
-
-    var knowledgeMatch = text.match(
-      /^(?:what does|what is|explain|tell me about)\s+(.+?)(?:\s+mean)?\??$/i
-    );
-
-    if (knowledgeMatch) {
-
-      var question = knowledgeMatch[1].trim();
-
-      var results = window.ZCLearning.search(question);
-
-      var memoryResults = window.ZCMemory.getAll();
-
-      var matchingMemories = memoryResults.filter(
-        function(item) {
-
-          return item.toLowerCase().indexOf(
-            question.toLowerCase()
-          ) !== -1;
-
-        }
-      );
-
-      var answers = results.map(function(item) {
-
-        return item.topic + " means " + item.information;
-
-      });
-
-      answers = answers.concat(matchingMemories);
-
-      return {
-        emotion: "knowledge",
-        response: answers.length
-          ? answers.join("; ")
-          : "I haven't learned that yet. You can teach me."
-      };
-
-    }
-
-
-    // DEFAULT EMOTIONAL RESPONSE
-
-    return window.ZCEmotionCore.understand(text);
-
-  }
-
-};
-
-
-// =====================================
-// ZC CHAT INTERFACE
-// =====================================
-
-function talk() {
-
-  var input = document.getElementById("message");
-
-  var reply = document.getElementById("reply");
-
-  var message = input.value.trim();
-
-  if (!message) {
-
-    reply.innerText = "Please type a message first.";
-
-    return;
-
-  }
-
-  try {
-
-    var result = window.ZCBrain.process(message);
-
-    reply.innerText =
-      "ZC (" + result.emotion + "): " +
-      result.response;
-
-  } catch (error) {
-
-    reply.innerText =
-      "ZC encountered an error. Please try again.";
-
-    console.error(error);
-
-  }
-
-  input.value = "";
-
+(function(){
+"use strict";
+
+const divisions = [
+["Science & Engineering","Scientific research support, mathematics, engineering design and technical problem-solving."],
+["Medicine & Biotechnology","Health research support, biomedical innovation and clinical tools with qualified professional oversight."],
+["Education & Research","Tutoring, study planning, knowledge discovery and academic research assistance."],
+["Business & Entrepreneurship","Business planning, productivity, entrepreneurship and responsible company operations."],
+["Finance & Economics","Financial education, economic analysis, budgeting and risk-management support."],
+["Agriculture & Food Systems","Agricultural research, crop planning, food security and sustainable farming tools."],
+["Climate & Environment","Climate research, environmental monitoring, conservation and sustainability."],
+["Space & Astronomy","Astronomy education, space science, exploration research and mission-planning support."],
+["Transport & Mobility","Transport planning, logistics, mobility research and infrastructure analysis."],
+["Law & Governance","Legal information organisation, policy research and governance support with qualified review."],
+["Creative Arts & Media","Music, audio, image, video, storytelling and creative production tools."],
+["Voice & Language Intelligence","Speech interaction, transcription, translation, interpretation and multilingual accessibility."],
+["Energy & Infrastructure","Energy research, power systems, infrastructure planning and resilience."],
+["Communications & Connectivity","Digital communication, network research and accessible connectivity."],
+["Emergency & Humanitarian Innovation","Disaster preparedness, humanitarian logistics and emergency information support."],
+["Cybersecurity & Digital Trust","Defensive security, privacy engineering, threat monitoring and digital trust."],
+["Manufacturing & Industry","Industrial research, manufacturing processes, product design and quality systems."],
+["Public Services & Community Development","Public-interest research, community projects and accessible service innovation."]
+];
+
+function showTab(id){
+ document.querySelectorAll(".section").forEach(s=>{
+  s.classList.remove("active");
+ });
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.remove("active");
+  b.classList.add("secondary");
+ });
+ const section=document.getElementById(id);
+ if(section)section.classList.add("active");
+ const button=document.querySelector('nav button[data-tab="'+id+'"]');
+ if(button){
+  button.classList.add("active");
+  button.classList.remove("secondary");
+ }
+ if(id==="knowledge")refreshRecords();
 }
 
+document.querySelectorAll("nav button[data-tab]").forEach(button=>{
+ button.addEventListener("click",function(){
+  showTab(button.dataset.tab);
+ });
+});
 
-// =====================================
-// ZC CAPABILITIES DISPLAY
-// =====================================
+const divisionGrid=document.getElementById("divisionGrid");
 
-function showCapabilities() {
+divisions.forEach((division,index)=>{
+ const card=document.createElement("div");
+ card.className="card";
 
-  var reply = document.getElementById("reply");
+ const title=document.createElement("strong");
+ title.textContent=(index+1)+". "+division[0];
 
-  reply.innerText =
-    "ZC INTELLIGENCE CAPABILITIES\n\n" +
-    "1. Central Brain\n" +
-    "2. Local Memory\n" +
-    "3. Learning and Knowledge Retrieval\n" +
-    "4. Basic Reasoning and Comparison\n" +
-    "5. Emotion Recognition Prototype\n" +
-    "6. Specialist Agent Architecture\n\n" +
-    "Future development: Cloud AI, Voice Intelligence, Translation, Advanced Reasoning, Security Infrastructure and Global Specialist Divisions.";
+ const description=document.createElement("span");
+ description.textContent=division[1];
 
+ card.appendChild(title);
+ card.appendChild(description);
+ divisionGrid.appendChild(card);
+});
+
+function safeRead(key,fallback){
+ try{
+  const value=localStorage.getItem(key);
+  return value===null?fallback:JSON.parse(value);
+ }catch(error){
+  return fallback;
+ }
 }
 
+function safeWrite(key,value){
+ try{
+  localStorage.setItem(key,JSON.stringify(value));
+  return true;
+ }catch(error){
+  return false;
+ }
+}
 
-// =====================================
-// ENTER KEY SUPPORT
-// =====================================
+window.ZCMemory={
+ key:"zc_memory",
 
-document.getElementById("message").addEventListener(
-  "keydown",
-  function(event) {
+ getAll:function(){
+  const data=safeRead(this.key,[]);
+  return Array.isArray(data)?data:[];
+ },
 
-    if (event.key === "Enter") {
-      talk();
-    }
+ save:function(note){
+  if(!note)return false;
+  const memories=this.getAll();
+  memories.push({
+   note:note,
+   date:new Date().toISOString()
+  });
+  return safeWrite(this.key,memories);
+ },
 
+ clear:function(){
+  try{
+   localStorage.removeItem(this.key);
+   return true;
+  }catch(error){
+   return false;
   }
-);
+ }
+};
 
+window.ZCLearning={
+ key:"zc_knowledge",
+
+ getAll:function(){
+  const data=safeRead(this.key,[]);
+  return Array.isArray(data)?data:[];
+ },
+
+ learn:function(fact){
+  if(!fact)return false;
+  const facts=this.getAll();
+
+  const exists=facts.some(item=>
+   String(item.fact||item).toLowerCase()===fact.toLowerCase()
+  );
+
+  if(exists)return true;
+
+  facts.push({
+   fact:fact,
+   date:new Date().toISOString()
+  });
+
+  return safeWrite(this.key,facts);
+ },
+
+ search:function(query){
+  const q=query.toLowerCase();
+
+  return this.getAll().filter(item=>
+   String(item.fact||item).toLowerCase().includes(q)
+  );
+ },
+
+ clear:function(){
+  try{
+   localStorage.removeItem(this.key);
+   return true;
+  }catch(error){
+   return false;
+  }
+ }
+};
+
+window.ZCEmotionCore={
+ understand:function(message){
+  const m=message.toLowerCase();
+
+  if(/sad|lonely|depressed|heartbroken|unhappy|crying/.test(m)){
+   return {
+    emotion:"sadness",
+    response:"I'm here with you. You do not have to face everything alone. Tell me what is troubling you."
+   };
+  }
+
+  if(/happy|excited|joyful|great news|wonderful/.test(m)){
+   return {
+    emotion:"happiness",
+    response:"That is wonderful to hear. Let's build on that positive energy."
+   };
+  }
+
+  if(/angry|furious|annoyed|frustrated/.test(m)){
+   return {
+    emotion:"anger",
+    response:"I can hear that this is frustrating. Let's take it one step at a time."
+   };
+  }
+
+  if(/afraid|scared|worried|nervous|anxious/.test(m)){
+   return {
+    emotion:"fear",
+    response:"It is okay to feel uncertain. Let's understand the situation calmly."
+   };
+  }
+
+  return {
+   emotion:"neutral",
+   response:"I'm listening. Let's explore that together."
+  };
+ }
+};
+
+window.ZCReasoningCore={
+ reason:function(subject){
+  const facts=window.ZCLearning.search(subject);
+
+  let report="REASONING REPORT\n\n";
+  report+="Subject: "+subject+"\n\n";
+
+  if(!facts.length){
+   report+="Evidence: No matching stored facts were found.\n\n";
+   report+="Analysis: ZC does not have enough stored information to reach a supported conclusion.\n\n";
+   report+="Conclusion: More evidence is needed.";
+   return report;
+  }
+
+  report+="Relevant stored facts:\n";
+
+  facts.forEach((item,index)=>{
+   report+=(index+1)+". "+(item.fact||item)+"\n";
+  });
+
+  report+="\nAnalysis: These are the relevant facts currently stored in my knowledge system.\n\n";
+  report+="Conclusion: My conclusion is limited to the information available. More evidence may be needed.";
+
+  return report;
+ },
+
+ compare:function(a,b){
+  const fa=window.ZCLearning.search(a);
+  const fb=window.ZCLearning.search(b);
+
+  let report="COMPARISON REPORT\n\n";
+  report+="Subject A: "+a+"\n";
+  report+="Subject B: "+b+"\n\n";
+
+  report+="Information about "+a+":\n";
+  report+=fa.length
+   ?fa.map(x=>"- "+(x.fact||x)).join("\n")
+   :"- No matching stored facts.";
+
+  report+="\n\nInformation about "+b+":\n";
+  report+=fb.length
+   ?fb.map(x=>"- "+(x.fact||x)).join("\n")
+   :"- No matching stored facts.";
+
+  report+="\n\nAnalysis: The available information is limited to the facts shown above.";
+  report+="\n\nConclusion: There is not enough evidence to declare one subject better than the other.";
+
+  return report;
+ }
+};
+
+function refreshRecords(){
+ const knowledge=window.ZCLearning.getAll();
+ const memories=window.ZCMemory.getAll();
+
+ document.getElementById("knowledgeCount").textContent=knowledge.length;
+ document.getElementById("memoryCount").textContent=memories.length;
+
+ const kl=document.getElementById("knowledgeList");
+ const ml=document.getElementById("memoryList");
+
+ kl.textContent="";
+ ml.textContent="";
+
+ if(!knowledge.length)kl.textContent="No learned facts yet.";
+
+ knowledge.forEach((item,index)=>{
+  const p=document.createElement("p");
+  p.textContent=(index+1)+". "+(item.fact||item);
+  kl.appendChild(p);
+ });
+
+ if(!memories.length)ml.textContent="No saved memories yet.";
+
+ memories.forEach((item,index)=>{
+  const p=document.createElement("p");
+  p.textContent=(index+1)+". "+item.note;
+  ml.appendChild(p);
+ });
+}
+
+window.ZCRefreshRecords=refreshRecords;
+
+refreshRecords();
+
+})();
 </script>
+  <script>
+(function(){
+"use strict";
 
+const $ = id => document.getElementById(id);
+
+const divisions = [
+"Science & Engineering",
+"Medicine & Biotechnology",
+"Education & Research",
+"Business & Entrepreneurship",
+"Finance & Economics",
+"Agriculture & Food Systems",
+"Climate & Environment",
+"Space & Astronomy",
+"Transport & Mobility",
+"Law & Governance",
+"Creative Arts & Media",
+"Voice & Language Intelligence",
+"Energy & Infrastructure",
+"Communications & Connectivity",
+"Emergency & Humanitarian Innovation",
+"Cybersecurity & Digital Trust",
+"Manufacturing & Industry",
+"Public Services & Community Development"
+];
+
+function showTab(id){
+ document.querySelectorAll(".section").forEach(s=>{
+  s.classList.remove("active");
+ });
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.remove("active");
+  b.classList.add("secondary");
+ });
+ const section=$(id);
+ if(section)section.classList.add("active");
+ const button=document.querySelector('nav button[data-tab="'+id+'"]');
+ if(button){
+  button.classList.add("active");
+  button.classList.remove("secondary");
+ }
+ if(id==="knowledge")refreshRecords();
+}
+
+window.ZCDecisionCore={
+ decide:function(topic){
+  const facts=window.ZCLearning.getAll();
+  const related=facts.filter(item=>
+   String(item.fact||item).toLowerCase().includes(topic.toLowerCase())
+  );
+  let report="ZC DECISION PLANNING REPORT\n\n";
+  report+="Topic: "+topic+"\n\n";
+  report+="OBJECTIVE\nClarify the result you want to achieve.\n\n";
+  report+="AVAILABLE EVIDENCE\n";
+  report+=related.length
+   ?related.map(x=>"- "+(x.fact||x)).join("\n")
+   :"No matching learned facts were found.";
+  report+="\n\nPOSSIBLE BENEFITS\n";
+  report+="- Identify opportunities and expected value.\n";
+  report+="- Consider who may benefit.\n";
+  report+="- Estimate required resources and time.\n";
+  report+="\nRISKS AND CHALLENGES\n";
+  report+="- Financial and operational costs.\n";
+  report+="- Technical, legal and security risks.\n";
+  report+="- Possible unintended consequences.\n";
+  report+="\nNEXT STEPS\n";
+  report+="1. Gather reliable information.\n";
+  report+="2. Compare realistic alternatives.\n";
+  report+="3. Estimate costs, risks and benefits.\n";
+  report+="4. Consult relevant experts where necessary.\n";
+  report+="5. Review the decision and monitor results.\n";
+  report+="\nCONCLUSION\nMore evidence is needed before recommending a specific action.";
+  return report;
+ }
+};
+
+window.ZCBrain={
+ name:"ZC Intelligence",
+ status:"Online",
+ process:function(message){
+  const m=message.trim();
+  const lower=m.toLowerCase();
+  if(!m)return "Please enter a message.";
+
+  let match=m.match(/^learn that\s+(.+)/i);
+  if(match){
+   const fact=match[1].trim().replace(/[.!?]+$/,"");
+   return window.ZCLearning.learn(fact)
+    ?"ZC (learning): I have learned that "+fact
+    :"ZC: I could not save that information.";
+  }
+
+  match=m.match(/^remember that\s+(.+)/i);
+  if(match){
+   const note=match[1].trim().replace(/[.!?]+$/,"");
+   return window.ZCMemory.save(note)
+    ?"ZC (memory): I have saved that memory."
+    :"ZC: I could not save that memory.";
+  }
+
+  if(/what do you remember|show memories|recall memories/i.test(lower)){
+   const memories=window.ZCMemory.getAll();
+   return memories.length
+    ?"ZC MEMORY REPORT\n\n"+memories.map((x,i)=>(i+1)+". "+x.note).join("\n")
+    :"ZC: I have no saved memories yet.";
+  }
+
+  if(/clear memories/i.test(lower)){
+   return window.ZCMemory.clear()
+    ?"ZC: Saved memories have been cleared."
+    :"ZC: I could not clear the memories.";
+  }
+
+  if(/capabilities|what can you do/i.test(lower)){
+   return "ZC CAPABILITIES\n\n"+
+   "- Learn and retrieve facts.\n"+
+   "- Save and recall local memories.\n"+
+   "- Produce reasoning reports.\n"+
+   "- Compare stored knowledge.\n"+
+   "- Organise decision plans.\n"+
+   "- Present the company plan and divisions.\n\n"+
+   "Cloud AI and specialist agents remain future development work.";
+  }
+
+  if(/list divisions|show divisions|departments/i.test(lower)){
+   return "ZC SPECIALIST DIVISIONS\n\n"+
+    divisions.map((x,i)=>(i+1)+". "+x).join("\n")+
+    "\n\nThese divisions are planned for future development.";
+  }
+
+  match=m.match(/^compare\s+(.+?)\s+(?:and|with|versus|vs\.?)\s+(.+)$/i);
+  if(match){
+   return "ZC (reasoning):\n\n"+
+    window.ZCReasoningCore.compare(match[1].trim(),match[2].trim());
+  }
+
+  match=m.match(/^(?:reason about|reason on)\s+(.+)/i);
+  if(match){
+   return "ZC (reasoning):\n\n"+
+    window.ZCReasoningCore.reason(match[1].trim());
+  }
+
+  match=m.match(/^(?:decide about|plan a decision about|help me decide about)\s+(.+)/i);
+  if(match){
+   return "ZC (decision core):\n\n"+
+    window.ZCDecisionCore.decide(match[1].trim());
+  }
+
+  if(/company plan|business plan|company vision/i.test(lower)){
+   showTab("company");
+   return "ZC: I have opened the ZC Company Plan.";
+  }
+
+  if(/roadmap|development plan/i.test(lower)){
+   showTab("roadmap");
+   return "ZC: I have opened the ZC Development Roadmap.";
+  }
+
+  if(/security plan|security and governance/i.test(lower)){
+   showTab("governance");
+   return "ZC: I have opened Security and Governance.";
+  }
+
+  match=m.match(/what does\s+(.+?)\s+mean/i);
+  if(match){
+   const results=window.ZCLearning.search(match[1].trim());
+   if(results.length)return "ZC (knowledge): "+results.map(x=>x.fact||x).join("\n");
+  }
+
+  match=m.match(/^what is\s+(.+?)\??$/i);
+  if(match){
+   const results=window.ZCLearning.search(match[1].trim());
+   if(results.length)return "ZC (knowledge): "+results.map(x=>x.fact||x).join("\n");
+  }
+
+  const emotion=window.ZCEmotionCore.understand(m);
+  return "ZC ("+emotion.emotion+"): "+emotion.response+
+   "\n\nYou can teach me facts using: learn that ...";
+ }
+};
+
+function refreshRecords(){
+ const knowledge=window.ZCLearning.getAll();
+ const memories=window.ZCMemory.getAll();
+ $("knowledgeCount").textContent=knowledge.length;
+ $("memoryCount").textContent=memories.length;
+ const kl=$("knowledgeList");
+ const ml=$("memoryList");
+ kl.textContent="";
+ ml.textContent="";
+ if(!knowledge.length)kl.textContent="No learned facts yet.";
+ knowledge.forEach((x,i)=>{
+  const p=document.createElement("p");
+  p.textContent=(i+1)+". "+(x.fact||x);
+  kl.appendChild(p);
+ });
+ if(!memories.length)ml.textContent="No saved memories yet.";
+ memories.forEach((x,i)=>{
+  const p=document.createElement("p");
+  p.textContent=(i+1)+". "+x.note;
+  ml.appendChild(p);
+ });
+}
+
+function talk(){
+ const input=$("message");
+ const message=input.value.trim();
+ if(!message)return;
+ $("reply").textContent=window.ZCBrain.process(message);
+ input.value="";
+ refreshRecords();
+}
+
+$("sendButton").addEventListener("click",talk);
+$("message").addEventListener("keydown",function(event){
+ if(event.key==="Enter"){
+  event.preventDefault();
+  talk();
+ }
+});
+
+$("capButton").addEventListener("click",function(){
+ $("reply").textContent=window.ZCBrain.process("capabilities");
+});
+
+$("helpButton").addEventListener("click",function(){
+ $("reply").textContent=
+ "ZC COMMAND GUIDE\n\n"+
+ "learn that courage means being brave\n"+
+ "remember that ZC is my project\n"+
+ "what do you remember\n"+
+ "what does courage mean\n"+
+ "reason about courage\n"+
+ "compare courage and confidence\n"+
+ "decide about launching a new product\n"+
+ "list divisions\n"+
+ "capabilities";
+});
+
+$("refreshData").addEventListener("click",refreshRecords);
+
+$("exportData").addEventListener("click",function(){
+ const data={
+  project:"ZC Intelligence",
+  knowledge:window.ZCLearning.getAll(),
+  memories:window.ZCMemory.getAll(),
+  exportedAt:new Date().toISOString()
+ };
+ const file=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(file);
+ const link=document.createElement("a");
+ link.href=url;
+ link.download="ZC_Intelligence_Data.json";
+ document.body.appendChild(link);
+ link.click();
+ document.body.removeChild(link);
+ URL.revokeObjectURL(url);
+});
+
+refreshRecords();
+
+})();
+</script>
 </body>
 </html>
+
