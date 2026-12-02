@@ -822,6 +822,40 @@ refreshRecords();
 
 })();
 </script>
+
+<script>
+(function () {
+
+  window.ZCCoreIntelligence = {
+
+    name: "ZC Core Intelligence Engine",
+    version: "1.0",
+    status: "ACTIVE",
+
+    checkSystems: function () {
+      return {
+        memory: !!window.ZCMemory,
+        learning: !!window.ZCLearning,
+        emotion: !!window.ZCEmotionCore,
+        reasoning: !!window.ZCReasoningCore,
+        decision: !!window.ZCDecisionCore,
+        brain: !!window.ZCBrain
+      };
+    },
+
+    process: function (message) {
+      if (!window.ZCBrain ||
+          typeof window.ZCBrain.process !== "function") {
+        return "ZC Core Intelligence: Brain connection unavailable.";
+      }
+
+      return window.ZCBrain.process(message);
+    }
+
+  };
+
+})();
+</script>
 </body>
 </html>
 
