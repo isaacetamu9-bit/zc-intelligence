@@ -1358,6 +1358,92 @@ window.ZCAgents.coordinate = function (task) {
 })();
 </script>
 
+<script>
+(function () {
+  "use strict";
+
+  if (!window.ZCKnowledgeEngine) {
+    console.error("ZC Knowledge Engine unavailable.");
+    return;
+  }
+
+  if (window.ZCKnowledgeNetwork) {
+    console.log("ZC Knowledge Network already exists.");
+    return;
+  }
+
+  window.ZCKnowledgeNetwork = {
+
+    name: "ZC Knowledge Network Engine",
+    version: "1.0",
+    status: "ACTIVE",
+
+    build: function () {
+      const facts = window.ZCKnowledgeEngine.getKnowledge();
+      const nodes = [];
+
+      facts.forEach(function (item, index) {
+        const fact = String(item.fact || item);
+
+        nodes.push({
+          id: index + 1,
+          label: fact,
+          source: "ZC stored knowledge"
+        });
+      });
+
+      return {
+        engine: this.name,
+        status: this.status,
+        totalNodes: nodes.length,
+        nodes: nodes,
+        connections: [],
+        limitation: "Nodes represent stored facts. Relationships are not inferred without supporting evidence."
+      };
+    },
+
+    search: function (subject) {
+      if (!subject || !String(subject).trim()) {
+        return {
+          status: "ERROR",
+          message: "Please provide a subject."
+        };
+      }
+
+      const query = String(subject).toLowerCase().trim();
+      const network = this.build();
+
+      const results = network.nodes.filter(function (node) {
+        return node.label.toLowerCase().includes(query);
+      });
+
+      return {
+        engine: this.name,
+        status: "ACTIVE",
+        subject: query,
+        matches: results.length,
+        results: results
+      };
+    },
+
+    getStatus: function () {
+      const network = this.build();
+
+      return {
+        name: this.name,
+        version: this.version,
+        status: this.status,
+        totalNodes: network.totalNodes
+      };
+    }
+
+  };
+
+  console.log("ZC Knowledge Network Engine initialized.");
+
+})();
+</script>
+
 </body>
 </html>
 
