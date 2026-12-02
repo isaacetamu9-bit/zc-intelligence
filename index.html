@@ -767,17 +767,21 @@ function talk(){
  const input=$("message");
  const message=input.value.trim();
  if(!message)return;
- $("reply").textContent=window.ZCBrain.process(message);
+
+ let result;
+
+ if(window.ZCCoreIntelligence &&
+    typeof window.ZCCoreIntelligence.delegate==="function"){
+   const routed=window.ZCCoreIntelligence.delegate(message);
+   result=routed.response;
+ }else{
+   result=window.ZCBrain.process(message);
+ }
+
+ $("reply").textContent=result;
  input.value="";
  refreshRecords();
 }
-
-$("sendButton").addEventListener("click",talk);
-$("message").addEventListener("keydown",function(event){
- if(event.key==="Enter"){
-  event.preventDefault();
-  talk();
- }
 });
 
 $("capButton").addEventListener("click",function(){
