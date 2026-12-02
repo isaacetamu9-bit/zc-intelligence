@@ -1444,6 +1444,95 @@ window.ZCAgents.coordinate = function (task) {
 })();
 </script>
 
+<script>
+(function () {
+  "use strict";
+
+  if (!window.ZCKnowledgeEngine ||
+      !window.ZCKnowledgeNetwork) {
+    console.error("ZC knowledge systems unavailable.");
+    return;
+  }
+
+  if (window.ZCContextualReasoning) {
+    console.log("ZC Contextual Reasoning already exists.");
+    return;
+  }
+
+  window.ZCContextualReasoning = {
+
+    name: "ZC Contextual Reasoning Engine",
+    version: "1.0",
+    status: "ACTIVE",
+
+    analyze: function (subject) {
+      if (!subject || !String(subject).trim()) {
+        return "ZC Contextual Reasoning: Please provide a subject.";
+      }
+
+      const query = String(subject).trim();
+      const knowledge = window.ZCKnowledgeEngine.search(query);
+      const network = window.ZCKnowledgeNetwork.search(query);
+
+      if (knowledge.length === 0) {
+        return [
+          "ZC CONTEXTUAL REASONING REPORT",
+          "",
+          "SUBJECT",
+          query,
+          "",
+          "AVAILABLE EVIDENCE",
+          "No matching stored facts were found.",
+          "",
+          "CONCLUSION",
+          "More information is required before a supported conclusion can be made."
+        ].join("\n");
+      }
+
+      const facts = knowledge.map(function (item, index) {
+        return (index + 1) + ". " + String(item.fact || item);
+      });
+
+      return [
+        "ZC CONTEXTUAL REASONING REPORT",
+        "",
+        "SUBJECT",
+        query,
+        "",
+        "RETRIEVED KNOWLEDGE",
+        facts.join("\n"),
+        "",
+        "NETWORK REVIEW",
+        "Matching knowledge network entries: " + network.matches,
+        "",
+        "EVIDENCE ASSESSMENT",
+        "The report is based on information stored in ZC's knowledge base.",
+        "",
+        "CONCLUSION",
+        "The retrieved facts provide information about " + query + ".",
+        "",
+        "LIMITATION",
+        "This prototype does not independently verify facts or establish unsupported relationships."
+      ].join("\n");
+    },
+
+    getStatus: function () {
+      return {
+        name: this.name,
+        version: this.version,
+        status: this.status,
+        knowledgeEngine: !!window.ZCKnowledgeEngine,
+        knowledgeNetwork: !!window.ZCKnowledgeNetwork
+      };
+    }
+
+  };
+
+  console.log("ZC Contextual Reasoning Engine initialized.");
+
+})();
+</script>
+
 </body>
 </html>
 
