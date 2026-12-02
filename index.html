@@ -1093,6 +1093,168 @@ window.ZCAgents.coordinate = function (task) {
 
 })();
 </script>
+
+<script>
+(function () {
+  "use strict";
+
+  if (window.ZCKnowledgeEngine) {
+    console.log("ZC Knowledge Engine already exists.");
+    return;
+  }
+
+  window.ZCKnowledgeEngine = {
+
+    name: "ZC Knowledge Intelligence Engine",
+    version: "1.0",
+    status: "ACTIVE",
+
+    getKnowledge: function () {
+      if (!window.ZCLearning) return [];
+      return window.ZCLearning.getAll();
+    },
+
+    search: function (query) {
+      if (!query || !String(query).trim()) return [];
+
+      if (!window.ZCLearning) return [];
+
+      return window.ZCLearning.search(
+        String(query).trim()
+      );
+    },
+
+    connect: function (first, second) {
+      const results = this.search(first);
+
+      const related = results.filter(function (item) {
+        const fact = String(item.fact || item).toLowerCase();
+        return fact.includes(String(second).toLowerCase());
+      });
+
+      return {
+        firstSubject: first,
+        secondSubject: second,
+        connected: related.length > 0,
+        evidence: related
+      };
+    },
+
+    compare: function (first, second) {
+      return {
+        report: "ZC KNOWLEDGE COMPARISON",
+        firstSubject: first,
+        firstKnowledge: this.search(first),
+        secondSubject: second,
+        secondKnowledge: this.search(second),
+        conclusion: "Further evidence may be needed for a reliable comparison."
+      };
+    },
+
+    getStatus: function () {
+      return {
+        name: this.name,
+        version: this.version,
+        status: this.status,
+        storedFacts: this.getKnowledge().length
+      };
+    }
+
+  };
+
+  console.log("ZC Knowledge Intelligence Engine initialized.");
+
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  window.ZCKnowledgeEngine.analyze = function (subject) {
+    if (!subject || !String(subject).trim()) {
+      return "ZC Knowledge Engine: Please provide a subject.";
+    }
+
+    const query = String(subject).trim();
+    const facts = this.search(query);
+
+    if (facts.length === 0) {
+      return "ZC Knowledge Engine: No stored knowledge found for " + query +
+        ". More information is needed.";
+    }
+
+    return [
+      "ZC KNOWLEDGE ANALYSIS",
+      "",
+      "SUBJECT",
+      query,
+      "",
+      "AVAILABLE KNOWLEDGE",
+      facts.map(function (item, index) {
+        return (index + 1) + ". " + String(item.fact || item);
+      }).join("\n"),
+      "",
+      "EVIDENCE",
+      "This report uses information stored in ZC's knowledge base.",
+      "",
+      "LIMITATION",
+      "Stored information has not been independently verified."
+    ].join("\n");
+  };
+
+  window.ZCKnowledgeEngine.addConnection = function (first, second) {
+    if (!first || !second) {
+      return "ZC Knowledge Engine: Two subjects are required.";
+    }
+
+    const a = String(first).trim();
+    const b = String(second).trim();
+
+    return {
+      firstSubject: a,
+      secondSubject: b,
+      firstFacts: this.search(a),
+      secondFacts: this.search(b),
+      message: "Both subjects have been searched. A relationship requires supporting evidence."
+    };
+  };
+
+  console.log("ZC Knowledge Analysis Layer initialized.");
+
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  if (!window.ZCKnowledgeEngine || !window.ZCCoreIntelligence) {
+    console.error("ZC Knowledge Engine connection unavailable.");
+    return;
+  }
+
+  window.ZCCoreIntelligence.knowledge = function (subject) {
+    return window.ZCKnowledgeEngine.analyze(subject);
+  };
+
+  window.ZCCoreIntelligence.compareKnowledge = function (first, second) {
+    return window.ZCKnowledgeEngine.compare(first, second);
+  };
+
+  window.ZCCoreIntelligence.connectKnowledge = function (first, second) {
+    return window.ZCKnowledgeEngine.addConnection(first, second);
+  };
+
+  window.ZCCoreIntelligence.getKnowledgeStatus = function () {
+    return window.ZCKnowledgeEngine.getStatus();
+  };
+
+  console.log("ZC Knowledge Intelligence successfully connected.");
+
+})();
+</script>
+
 </body>
 </html>
 
