@@ -1306,6 +1306,58 @@ window.ZCAgents.coordinate = function (task) {
 
 })();
 </script>
+
+<script>
+(function () {
+  "use strict";
+
+  if (!window.ZCKnowledgeEngine) {
+    console.error("ZC Knowledge Engine unavailable.");
+    return;
+  }
+
+  window.ZCKnowledgeEngine.findConnections = function (subject) {
+    if (!subject || !String(subject).trim()) {
+      return {
+        status: "ERROR",
+        message: "Please provide a subject.",
+        connections: []
+      };
+    }
+
+    const query = String(subject).toLowerCase().trim();
+    const facts = this.getKnowledge();
+
+    const connections = [];
+
+    facts.forEach(function (item) {
+      const fact = String(item.fact || item);
+      const lowerFact = fact.toLowerCase();
+
+      if (lowerFact.includes(query)) {
+        connections.push({
+          subject: query,
+          fact: fact,
+          source: "ZC stored knowledge"
+        });
+      }
+    });
+
+    return {
+      engine: "ZC Knowledge Connection Layer",
+      status: "ACTIVE",
+      subject: query,
+      totalConnections: connections.length,
+      connections: connections,
+      limitation: "Connections are based on stored facts, not independently verified relationships."
+    };
+  };
+
+  console.log("ZC Knowledge Connection Layer initialized.");
+
+})();
+</script>
+
 </body>
 </html>
 
