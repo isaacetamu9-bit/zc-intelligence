@@ -1554,47 +1554,7 @@ window.ZCAgents.coordinate = function (task) {
   console.log("ZC Contextual Reasoning connected to Core Intelligence.");
 
 })();
- // ==========================================
-// ZC CORE INTELLIGENCE COORDINATOR
-// ==========================================
 
-window.ZCCoreIntelligence = {
-
-  name: "ZC Core Intelligence",
-  version: "1.0",
-  status: "ACTIVE",
-
-  checkSystems: function() {
-
-    return {
-      brain: !!window.ZCBrain,
-      memory: !!window.ZCMemory,
-      learning: !!window.ZCLearning,
-      emotion: !!window.ZCEmotion,
-      reasoning: !!window.ZCReasoning,
-      decision: !!window.ZCDecision
-    };
-
-  },
-
-  process: function(message) {
-
-    if (!message || typeof message !== "string") {
-      return "ZC: Please provide a valid message.";
-    }
-
-    if (!window.ZCBrain ||
-        typeof window.ZCBrain.process !== "function") {
-      return "ZC: Core Brain is not available.";
-    }
-
-    return window.ZCBrain.process(message);
-
-  }
-
-};
-
-console.log("ZC Core Intelligence Coordinator ACTIVE"); 
 </script>
 
 </body>
