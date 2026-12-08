@@ -46,6 +46,16 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#39dfff;box-sh
 @media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:static}.command-stage img{height:270px}}
 @media(max-width:520px){.shell{padding:7px}.topbar{padding:12px}.brand h1{font-size:17px}.command-stage img{height:215px}.command-caption{left:8px;bottom:8px;font-size:10px}}
 
+
+.product-hero{padding:19px;border:1px solid rgba(72,207,255,.55);border-radius:14px;background:linear-gradient(120deg,rgba(8,55,100,.9),rgba(18,23,64,.85));margin-bottom:14px}
+.product-hero h2{margin:4px 0;color:#76edff;font-size:24px}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.product-panel{background:linear-gradient(145deg,#0d2949,#07172c);border:1px solid #24577f;border-radius:12px;padding:14px;margin:10px 0}
+.product-panel h3{margin-top:0}
+.product-output{white-space:pre-wrap;overflow-wrap:anywhere;background:#031225;border:1px solid #24577f;border-radius:9px;padding:12px;min-height:55px;margin-top:9px}
+.product-actions{display:flex;gap:8px;flex-wrap:wrap}
+.product-actions button{margin:3px 0}
+.product-note{font-size:12px;color:#b8cce0}
 </style>
 </head>
 <body>
@@ -54,7 +64,16 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#39dfff;box-sh
 <div class="layout">
 <aside class="sidebar" aria-label="Main navigation">
 <div class="navgroup">YOUR ZC</div>
-<button class="navbtn active" data-view="home">⌂ User Board</button><button class="navbtn" data-view="assistant">✧ AI Assistant</button><button class="navbtn" data-view="workspace">▤ Workspace</button><button class="navbtn" data-view="knowledge">◈ Knowledge & Memory</button><button class="navbtn" data-view="research">⌕ Research & Reasoning</button><button class="navbtn" data-view="lab">⚗ Scientist Research Lab</button>
+<button class="navbtn active" data-view="home">⌂ User Board</button><button class="navbtn" data-view="assistant">✧ AI Assistant</button><button class="navbtn" data-view="aimodel">◉ AI Model & Evaluation Lab</button><button class="navbtn" data-view="workspace">▤ Workspace</button><button class="navbtn" data-view="knowledge">◈ Knowledge & Memory</button><button class="navbtn" data-view="research">⌕ Research & Reasoning</button><button class="navbtn" data-view="lab">⚗ Scientist Research Lab</button>
+
+<div class="navgroup">ZC PRODUCT ECOSYSTEM</div>
+<button class="navbtn" data-view="etamu">🎬 ETAMU STUDIOZ</button>
+<button class="navbtn" data-view="zcmusic">♫ ZC MUSIC</button>
+<button class="navbtn" data-view="novamuse">⌘ NOVA MUSE</button>
+<button class="navbtn" data-view="zcworkspace">▤ ZC WORKSPACE</button>
+<button class="navbtn" data-view="zcvoice">◖ ZC VOICE</button>
+<button class="navbtn" data-view="zcresearch">⚗ ZC RESEARCH</button>
+<button class="navbtn" data-view="zccloud">☁ ZC CLOUD</button>
 <div class="navgroup">CREATION</div><button class="navbtn" data-view="creator">▣ Creator Ecosystem</button><button class="navbtn" data-view="agents">◎ Specialist Agents</button><button class="navbtn" data-view="divisions">▦ Global Divisions</button>
 <div class="navgroup">MANAGEMENT</div><button class="navbtn" data-view="admin">⚙ Admin & Operations</button><button class="navbtn" data-view="security">⬡ Security & Governance</button><button class="navbtn" data-view="roadmap">◇ Build Roadmap</button><button class="navbtn" data-view="cloud">☁ Cloud & Accounts</button><button class="navbtn" data-view="income">✦ First Income</button><button class="navbtn" data-view="company">▤ Company Plan</button>
 </aside>
@@ -66,7 +85,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#39dfff;box-sh
 <div class="card tile"><div><div class="symbol">🌐</div><strong>Global Knowledge Network</strong><p class="small">Domain knowledge structure and research workflows.</p></div><button data-go="divisions">Explore divisions</button></div>
 <div class="card tile"><div><div class="symbol">🧠</div><strong>Learning & Memory</strong><p class="small">Store facts and notes locally in this browser.</p></div><button data-go="knowledge">Open knowledge</button></div>
 <div class="card tile"><div><div class="symbol">🛠</div><strong>Specialist Agents</strong><p class="small">Scoped planning assistants and human-review workflows.</p></div><button data-go="agents">Meet agents</button></div>
-<div class="card tile"><div><div class="symbol">🎨</div><strong>Creator Ecosystem</strong><p class="small">NovaCut, Jazzer King Music and Nova Muse workspaces.</p></div><button data-go="creator">Open studios</button></div>
+<div class="card tile"><div><div class="symbol">🎨</div><strong>Creator Ecosystem</strong><p class="small">ETAMU STUDIOZ, ZC MUSIC and NOVA MUSE workspaces.</p></div><button data-go="creator">Open studios</button></div>
 <div class="card tile"><div><div class="symbol">🔐</div><strong>Security & Governance</strong><p class="small">Security architecture, privacy and responsible AI foundations.</p></div><button data-go="security">View safeguards</button></div>
 </div><div class="notice"><b>Honest build status:</b> This is a browser prototype, not yet a production AI platform. The local modules work without a server. Cloud AI, live internet research, real speech, media rendering, user accounts, billing, encrypted cloud storage and production-grade security require separate backend services and testing. No secret API keys belong in this HTML file.</div></section>
 
@@ -104,11 +123,11 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#39dfff;box-sh
 </section>
 
 <section class="view" id="creator"><div class="hero"><div class="eyebrow">CREATOR ECOSYSTEM</div><h2>Create with ZC</h2><p>Unified project workspaces for creative and software products.</p></div><div class="grid wide">
-<div class="card tile"><div><div class="symbol">🎬</div><strong>NovaCut Studio</strong><p>Video project briefs, scene plans, shot lists and post-production workflow.</p><span class="tag">Planning module</span></div><button data-plan="NovaCut Studio">Create video plan</button></div>
-<div class="card tile"><div><div class="symbol">♫</div><strong>Jazzer King Music</strong><p>Song concepts, lyrics, arrangement, recording and production planning.</p><span class="tag">Planning module</span></div><button data-plan="Jazzer King Music">Create music plan</button></div>
+<div class="card tile"><div><div class="symbol">🎬</div><strong>ETAMU STUDIOZ</strong><p>Video project briefs, scene plans, shot lists and post-production workflow.</p><span class="tag">Planning module</span></div><button data-plan="ETAMU STUDIOZ">Create video plan</button></div>
+<div class="card tile"><div><div class="symbol">♫</div><strong>ZC MUSIC</strong><p>Song concepts, lyrics, arrangement, recording and production planning.</p><span class="tag">Planning module</span></div><button data-plan="ZC MUSIC">Create music plan</button></div>
 <div class="card tile"><div><div class="symbol">⌘</div><strong>Nova Muse</strong><p>App concepts, screens, user journeys and software requirements.</p><span class="tag">Planning module</span></div><button data-plan="Nova Muse">Create app plan</button></div>
 <div class="card tile"><div><div class="symbol">☁</div><strong>Web & Cloud</strong><p>Deployment preparation, hosting and cloud architecture planning.</p><span class="tag">Planning module</span></div><button data-plan="Web and Cloud">Create cloud plan</button></div>
-</div><div id="creatorOutput" class="reply">Choose a studio to create a project outline. Actual video/audio rendering and deployment engines are not connected yet.</div></section>
+</div><div class="product-actions"><button data-go="etamu">Open ETAMU STUDIOZ</button><button data-go="zcmusic">Open ZC MUSIC</button><button data-go="novamuse">Open NOVA MUSE</button><button data-go="zcworkspace">Open ZC WORKSPACE</button><button data-go="zcvoice">Open ZC VOICE</button><button data-go="zcresearch">Open ZC RESEARCH</button><button data-go="zccloud">Open ZC CLOUD</button></div><div id="creatorOutput" class="reply">Choose a studio to create a project outline. Actual video/audio rendering and deployment engines are not connected yet.</div></section>
 
 <section class="view" id="agents"><div class="hero"><div class="eyebrow">SPECIALIST AGENT NETWORK</div><h2>Domain Agents</h2><p>Each agent follows scoped workflows and identifies when expert review is needed.</p></div><div class="grid" id="agentCards"></div><label>Choose agent</label><select id="agentSelect"></select><label>Task</label><textarea id="agentTask" placeholder="Describe the task and constraints"></textarea><button id="runAgent">Prepare agent workflow</button><div id="agentOutput" class="reply">Agent workflows prepare plans only; external actions are not enabled.</div></section>
 
@@ -162,7 +181,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#39dfff;box-sh
 <h3>4. Products, brands and group structure</h3><div class="grid wide">
 <div class="card"><strong>ZC Intelligence</strong><p>Flagship AI platform: assistant, knowledge, memory, reasoning, specialist agents and connected tools.</p><span class="tag">Primary development priority</span></div>
 <div class="card"><strong>Etamu Studioz</strong><p>Proposed video and film technology brand, including future editing and production workflows.</p><span class="tag">Future brand / concept</span></div>
-<div class="card"><strong>Jazzer King Music</strong><p>Proposed music and audio production brand, creator tools and music-related services.</p><span class="tag">Future brand / concept</span></div>
+<div class="card"><strong>ZC MUSIC</strong><p>Proposed music and audio production brand, creator tools and music-related services.</p><span class="tag">Future brand / concept</span></div>
 <div class="card"><strong>Nova Muse</strong><p>Proposed app-building and software creation workspace.</p><span class="tag">Future brand / concept</span></div>
 <div class="card"><strong>ZC Research</strong><p>Future research, science, engineering and innovation programmes with qualified review where required.</p><span class="tag">Future division</span></div>
 <div class="card"><strong>ZC Ventures</strong><p>Future business development, partnerships and investment activity, subject to capital and governance.</p><span class="tag">Future division</span></div>
@@ -224,7 +243,7 @@ OWNERSHIP AND LEGAL
 Founder intends to own 100% initially. Proposed name: ZC Global Technology Group Ltd; not confirmed registered. Uganda is a proposed starting legal home, not yet confirmed. Future investors only by negotiated agreement.
 
 BUSINESSES / BRANDS
-ZC Intelligence (flagship AI platform); etamu Studioz (future video/film technology); Jazzer zc Music (music/audio); Nova Muse (app/software creation); ZC Research (research and innovation); ZC Ventures (future business development and partnerships). These are proposed brands/divisions, not separately registered companies.
+ZC Intelligence (flagship AI platform); etamu Studioz (future video/film technology); ZC MUSIC (music/audio); Nova Muse (app/software creation); ZC Research (research and innovation); ZC Ventures (future business development and partnerships). These are proposed brands/divisions, not separately registered companies.
 
 CUSTOMERS AND VALUE
 Individuals and learners: knowledge, planning and AI assistance. Creators: creative project workflows. Small businesses: websites, documents and content support. Organisations/developers: potential future team tools, integrations and APIs.
@@ -271,6 +290,58 @@ Confirm legal structure and registration; local legal/accounting review; competi
 <div class="card"><strong>7. Accounts & commercial platform</strong><p>Free and paid tiers, billing, usage controls, support and organisation administration.</p></div>
 <div class="card"><strong>8. Global readiness</strong><p>Accessibility, localisation, regional infrastructure, compliance, safety evaluations and sustainable operations.</p></div>
 </div></section>
+
+<section class="view" id="aimodel">
+ <div class="product-hero"><div class="eyebrow">ZENITH CORE · FOUNDATIONAL INTELLIGENCE</div><h2>ZC AI Model & Evaluation Lab</h2><p>Build the foundations for ZC’s independent model through modular reasoning, memory, retrieval, context, specialist routing and measurable evaluation.</p></div>
+ <div class="notice"><strong>Development status:</strong> This is a working local engineering framework, not a newly trained independent foundation model. Training or fine-tuning a proprietary model requires datasets, compute, model-training code, safety testing and ongoing infrastructure. The local tools below prepare and evaluate the surrounding architecture.</div>
+ <div class="product-grid">
+  <div class="product-panel"><h3>Core intelligence architecture</h3><div class="record"><strong>1 · Independent model development</strong><p>Model specification, dataset governance, training pipeline, inference API and model ownership roadmap.</p></div><div class="record"><strong>2 · Learning and reasoning engine</strong><p>Structured facts, comparison, evidence-aware analysis and stepwise decision frameworks.</p></div><div class="record"><strong>3 · Long-term memory and retrieval</strong><p>Browser-persisted notes and facts with keyword retrieval. Production memory needs server storage, access controls, encryption and deletion tools.</p></div><div class="record"><strong>4 · Context and conversation</strong><p>Intent-aware command routing, conversational responses and explicit uncertainty boundaries.</p></div><div class="record"><strong>5 · Specialist model routing</strong><p>Domain-specific workflow profiles, with qualified human review for high-impact areas.</p></div><div class="record"><strong>6 · Evaluation and improvement</strong><p>Repeatable local checks for retrieval, reasoning structure, safety reminders and workflow availability.</p></div></div>
+  <div class="product-panel"><h3>Model evaluation bench</h3><p class="small">Run repeatable checks against the current local ZC framework. The score measures these test cases only; it is not a benchmark of general intelligence.</p><button id="zcRunModelEval">Run ZC evaluation tests</button><div id="zcModelEvalOutput" class="product-output">No evaluation has been run yet.</div><button class="secondary" id="zcExportModelEval">Export evaluation report</button></div>
+ </div>
+ <h3>Specialist model profiles</h3><p class="small">These are scoped routing profiles and workflow instructions, not twelve separately trained AI models.</p><div class="grid wide" id="zcSpecialistModelCards"></div>
+</section>
+
+<section class="view" id="etamu">
+ <div class="product-hero"><div class="eyebrow">ZC CREATIVE TECHNOLOGY · VIDEO</div><h2>ETAMU STUDIOZ</h2><p>Video-production command workspace for story planning, shot design, editing decisions and cinematic finishing.</p></div>
+ <div class="notice">This build provides a working production planner and project notebook. Full-resolution video decoding, advanced colour grading, temporal smoothing and final rendering require a dedicated media engine and are not claimed as implemented here.</div>
+ <div class="product-grid">
+  <div class="product-panel"><h3>Video project</h3><label>Project name</label><input id="etamuTitle" placeholder="e.g. The Last Journey"><label>Format</label><select id="etamuFormat"><option>16:9 · 1080p</option><option>9:16 · 1080p vertical</option><option>1:1 · Square</option><option>4K production plan</option></select><label>Story / objective</label><textarea id="etamuStory" placeholder="Describe the video, audience and mood"></textarea><label>Visual direction</label><select id="etamuLook"><option>Cinematic contrast</option><option>Warm romantic</option><option>Cool action</option><option>Natural documentary</option><option>Bright commercial</option></select><button id="etamuPlan">Generate production plan</button></div>
+  <div class="product-panel"><h3>Shot list / timeline</h3><label>Shot or scene description</label><input id="etamuShot" placeholder="e.g. Wide establishing shot"><label>Duration (seconds)</label><input id="etamuDuration" type="number" min="1" value="5"><button id="etamuAddShot">Add shot</button><div id="etamuShots" class="product-output">No shots added yet.</div><button class="secondary" id="etamuExport">Export shot list</button></div>
+ </div><div id="etamuOutput" class="product-output">ETAMU STUDIOZ production workspace ready.</div>
+</section>
+<section class="view" id="zcmusic">
+ <div class="product-hero"><div class="eyebrow">ZC CREATIVE TECHNOLOGY · AUDIO</div><h2>ZC MUSIC</h2><p>Music creation workspace for rhythm sketches, arrangement planning and beat experiments.</p></div>
+ <div class="notice">The built-in beat sketch uses browser audio tones only. Professional sampled instruments, microphone recording, multitrack mixing, mastering and commercial export require dedicated audio-engine and sample integrations.</div>
+ <div class="product-grid">
+  <div class="product-panel"><h3>Beat laboratory</h3><label>Tempo (BPM)</label><input id="musicTempo" type="number" min="40" max="220" value="100"><label>Pattern</label><div class="product-note">Select steps to create a simple rhythm. Each row is a sound lane.</div><div id="musicSequencer"></div><div class="product-actions"><button id="musicPlay">Play beat</button><button class="secondary" id="musicStop">Stop</button><button class="secondary" id="musicClear">Clear pattern</button></div></div>
+  <div class="product-panel"><h3>Song / production brief</h3><label>Track title</label><input id="musicTitle" placeholder="Track title"><label>Genre / direction</label><select id="musicGenre"><option>Afrobeats</option><option>Dancehall / Shatta</option><option>Afro-fusion</option><option>R&B</option><option>Hip-hop</option><option>Gospel</option><option>Electronic</option><option>Other</option></select><label>Mood, instruments and idea</label><textarea id="musicIdea" placeholder="Describe the sound you want"></textarea><button id="musicBrief">Create arrangement brief</button></div>
+ </div><div id="musicOutput" class="product-output">ZC MUSIC ready. Create a rhythm or production brief.</div>
+</section>
+<section class="view" id="novamuse">
+ <div class="product-hero"><div class="eyebrow">ZC SOFTWARE ENGINEERING</div><h2>NOVA MUSE</h2><p>Application concept-to-code workbench with starter templates, editable source and downloadable projects.</p></div>
+ <div class="product-grid"><div class="product-panel"><h3>New application</h3><label>App name</label><input id="museName" placeholder="My application"><label>Starter type</label><select id="museType"><option>Landing page</option><option>Business website</option><option>Personal portfolio</option><option>Product dashboard</option></select><label>Purpose</label><textarea id="musePurpose" placeholder="What should the app do?"></textarea><button id="museGenerate">Generate starter code</button></div>
+ <div class="product-panel"><h3>Code editor</h3><textarea id="museCode" style="min-height:260px;font-family:Consolas,monospace" spellcheck="false" placeholder="Generated HTML will appear here."></textarea><div class="product-actions"><button id="museDownload">Download HTML</button><button class="secondary" id="musePreview">Preview locally</button></div></div></div><div id="museOutput" class="product-output">NOVA MUSE ready. Generated code remains on this device until you export it.</div><iframe id="museFrame" title="NOVA MUSE preview" sandbox="allow-scripts" style="width:100%;height:280px;background:white;border:1px solid #24577f;border-radius:10px;margin-top:10px"></iframe>
+</section>
+<section class="view" id="zcworkspace">
+ <div class="product-hero"><div class="eyebrow">ZC PRODUCTIVITY SYSTEM</div><h2>ZC WORKSPACE</h2><p>Unified projects, tasks, notes and planning hub connected to the existing ZC project foundation.</p></div>
+ <div class="product-grid"><div class="product-panel"><h3>Quick task board</h3><label>Task</label><input id="zctaskText" placeholder="Enter a task"><label>Priority</label><select id="zctaskPriority"><option>High</option><option selected>Normal</option><option>Low</option></select><button id="zctaskAdd">Add task</button><div id="zctaskList" class="product-output">No tasks yet.</div></div>
+ <div class="product-panel"><h3>Existing project workspace</h3><p>Use the established ZC project planner and local project records.</p><button data-go="workspace">Open ZC project manager</button><p class="product-note">Task board data is stored in this browser. Back up your records regularly.</p></div></div>
+</section>
+<section class="view" id="zcvoice">
+ <div class="product-hero"><div class="eyebrow">ZC LANGUAGE TECHNOLOGY</div><h2>ZC VOICE</h2><p>Browser-supported speech input and spoken output, with language selection.</p></div>
+ <div class="notice">Voice availability depends on the browser and installed system voices. Offline speech recognition is not guaranteed; some browsers require an internet connection.</div>
+ <div class="product-panel"><label>Language</label><select id="voiceLanguage"><option value="en-US">English (United States)</option><option value="en-GB">English (United Kingdom)</option><option value="en">English</option><option value="sw-KE">Kiswahili</option><option value="lg-UG">Luganda</option><option value="fr-FR">French</option><option value="es-ES">Spanish</option><option value="ar">Arabic</option></select><label>Text to speak / translate draft</label><textarea id="voiceText" placeholder="Type or dictate text here"></textarea><div class="product-actions"><button id="voiceSpeak">Speak text</button><button class="secondary" id="voiceListen">Start voice input</button><button class="secondary" id="voiceStop">Stop speaking</button></div><div id="voiceOutput" class="product-output">ZC VOICE ready. Browser voice capabilities will be detected when used.</div></div>
+</section>
+<section class="view" id="zcresearch">
+ <div class="product-hero"><div class="eyebrow">ZC SCIENCE & DISCOVERY</div><h2>ZC RESEARCH</h2><p>Research design, experiment records, evidence review and analytical thinking.</p></div>
+ <div class="product-grid"><div class="product-panel"><h3>Research question</h3><label>Topic</label><input id="zcrTopic" placeholder="Research topic"><label>Question / objective</label><textarea id="zcrQuestion" placeholder="What do you want to investigate?"></textarea><label>Current hypothesis</label><textarea id="zcrHypothesis" placeholder="What do you expect and why?"></textarea><button id="zcrCreate">Build research framework</button></div>
+ <div class="product-panel"><h3>Research tools</h3><p>Open the established scientific notebook or reasoning workspace.</p><div class="product-actions"><button data-go="lab">Open Scientist Research Lab</button><button class="secondary" data-go="research">Open Research & Reasoning</button></div><p class="product-note">No live scholarly database is connected in this local file. Verify sources independently and record citations.</p></div></div><div id="zcrOutput" class="product-output">ZC RESEARCH ready.</div>
+</section>
+<section class="view" id="zccloud">
+ <div class="product-hero"><div class="eyebrow">ZC INFRASTRUCTURE</div><h2>ZC CLOUD</h2><p>Cloud account, database, synchronisation and deployment foundation.</p></div>
+ <div class="notice">This product links to the existing Supabase integration page. Cloud services require correct project configuration, database policies, internet access and testing. Never place a service-role secret in browser code.</div>
+ <div class="product-grid"><div class="product-panel"><h3>Cloud connection</h3><p>Configure the public project URL and publishable/anon key, authenticate, and use the existing backup/sync controls.</p><button data-go="cloud">Open cloud & account settings</button></div><div class="product-panel"><h3>Infrastructure roadmap</h3><p>API gateway · identity and access · encrypted storage · backup and recovery · compute jobs · monitoring · deployment automation.</p><span class="tag">Backend implementation required</span></div></div>
+</section>
 <div class="footer">ZC INTELLIGENCE · ZENITH CORE<br>Local prototype · Connected services require separate backend engineering and verification.</div>
 </main></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -283,7 +354,7 @@ const safeWrite=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value)
 const clean=s=>String(s||"").trim().replace(/[.!?]+$/,"");
 const asFact=x=>typeof x==="string"?{fact:x}:x&&typeof x.fact==="string"?x:{fact:String(x||"")};
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const modules=["Core Brain","Memory","Learning","Knowledge Engine","Knowledge Network","Contextual Reasoning","Comparison","Decision Framework","Research Workflow","Planning","Specialist Agents","Workspace","Diagnostics"];
+const modules=["Core Brain","Memory","Long-term Memory Retrieval","Learning","Knowledge Engine","Knowledge Network","Contextual Reasoning","Conversation Routing","Comparison","Decision Framework","Research Workflow","Planning","Specialist Agents","Specialist Model Profiles","Model Evaluation Bench","Workspace","Diagnostics"];
 function parseDefinition(s){const m=s.match(/^(.+?)\s+(?:means|is defined as|refers to)\s+(.+)$/i);return m?{subject:clean(m[1]).toLowerCase(),definition:clean(m[2])}:{subject:"",definition:""}}
 function getArray(key){const a=safeRead(key,[]);return Array.isArray(a)?a:[]}
 window.ZCMemory={key:"zc_memory",getAll(){return getArray(this.key)},save(note){note=clean(note);if(!note)return false;const a=this.getAll();a.unshift({note,date:new Date().toISOString()});return safeWrite(this.key,a)}};
@@ -295,6 +366,34 @@ window.ZCReasoningCore={compare(a,b){const x=window.ZCKnowledgeEngine.search(a),
 window.ZCDecisionCore={decide(topic){const a=window.ZCKnowledgeEngine.search(topic);return "DECISION FRAMEWORK\n\nTOPIC\n"+topic+"\n\nOPTIONS\n1. Run a small reversible test.\n2. Gather more evidence.\n3. Delay or choose an alternative.\n\nEVIDENCE\n"+(a.length?a.map(x=>"- "+asFact(x).fact).join("\n"):"No matching local evidence.")+"\n\nCHECK BENEFITS, COSTS, RISKS, TIME, ALTERNATIVES AND UNINTENDED EFFECTS.\nSeek qualified advice for high-impact decisions. This is a framework, not an instruction."}};
 window.ZCResearchIntelligence={research(topic){const a=window.ZCKnowledgeEngine.search(topic);return "RESEARCH BRIEF\n\nQUESTION\n"+topic+"\n\nLOCAL KNOWLEDGE\n"+(a.length?a.map(x=>"- "+asFact(x).fact).join("\n"):"No matching local facts.")+"\n\nNEXT RESEARCH STEPS\n1. Define a focused question.\n2. Find current authoritative sources.\n3. Record source names, dates and links.\n4. Compare independent evidence and disagreements.\n5. Separate findings from assumptions.\n\nSTATUS\nLive internet research is not connected in this local file."}};
 window.ZCPlanningIntelligence={plan(goal){return "ZC PROJECT PLAN\n\nGOAL\n"+goal+"\n\n1. DEFINE the user, outcome and success measures.\n2. PREPARE tasks, tools, budget and dependencies.\n3. BUILD a small working version.\n4. TEST function, accessibility, privacy and security.\n5. RELEASE after essential checks and keep improving.\n\nThis plan does not execute external actions."}};
+// ZC MODEL DEVELOPMENT LAYER: transparent local foundations; no claim of a trained foundation model.
+window.ZCLongTermMemory={save(note){return window.ZCMemory.save(note)},all(){return window.ZCMemory.getAll()},retrieve(query){const q=clean(query).toLowerCase();if(!q)return[];const tokens=q.split(/\s+/).filter(Boolean);return window.ZCMemory.getAll().map((item,index)=>{const note=String(item.note||item).toLowerCase();const score=tokens.reduce((n,t)=>n+(note.includes(t)?1:0),0);return{item,score,index}}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.index-b.index).map(x=>x.item)}};
+window.ZCConversationCore={respond(message){const input=clean(message);if(!input)return"Please enter a message.";const retrieved=window.ZCLongTermMemory.retrieve(input);const facts=window.ZCKnowledgeEngine.search(input);if(retrieved.length||facts.length){return "ZC CONTEXT-AWARE RESPONSE\n\nI found related information in your local ZC records:\n"+[...facts.map(x=>asFact(x).fact),...retrieved.map(x=>x.note||String(x))].slice(0,6).map((x,i)=>(i+1)+". "+x).join("\n")+"\n\nI can use these records as context, but they may be incomplete or unverified.";}return window.ZCEmotionCore.understand(input).reply+" I can help structure the question, but this local build does not yet contain a connected generative AI model."}};
+const zcSpecialistProfiles=[
+ {id:"science-engineering",name:"Science and Engineering",scope:"Scientific method, engineering design, calculations planning and reproducibility.",review:"Validate calculations and experiments with qualified specialists."},
+ {id:"medicine-biotechnology",name:"Medicine and Biotechnology",scope:"Health research organisation, biotechnology concepts and evidence summaries.",review:"Not for diagnosis or treatment; qualified clinical and biosafety review is mandatory."},
+ {id:"education-research",name:"Education and Research",scope:"Learning plans, research questions, literature-review structure and study support.",review:"Verify sources and adapt to learner needs."},
+ {id:"business-finance",name:"Business and Finance",scope:"Business planning, financial literacy, budgets and scenario analysis.",review:"Not personalised financial, investment, tax or legal advice."},
+ {id:"agriculture-climate",name:"Agriculture and Climate",scope:"Farm planning, food systems, climate adaptation and environmental analysis.",review:"Check local conditions and expert recommendations."},
+ {id:"space-transportation",name:"Space and Transportation",scope:"Aerospace concepts, mission planning, mobility and logistics systems.",review:"Safety-critical engineering requires professional validation."},
+ {id:"law-public-services",name:"Law and Public Services",scope:"Legal-information organisation, policy research and public-service design.",review:"Not legal advice; confirm jurisdiction and consult a qualified lawyer."},
+ {id:"cybersecurity",name:"Cybersecurity",scope:"Defensive security planning, threat modelling, secure development and incident readiness.",review:"Only authorised defensive testing; verify controls in a safe environment."},
+ {id:"energy-communications",name:"Energy and Communications",scope:"Energy systems, grid concepts, connectivity and communications planning.",review:"Engineering and infrastructure decisions require qualified review."},
+ {id:"manufacturing",name:"Manufacturing",scope:"Production workflows, quality systems, materials and process improvement.",review:"Validate specifications, machinery safety and quality requirements."},
+ {id:"creative-arts-media",name:"Creative Arts and Media",scope:"Story development, design briefs, audio/video production and creative workflows.",review:"Check rights, consent and licensing for source materials."},
+ {id:"emergency-humanitarian",name:"Emergency and Humanitarian Services",scope:"Preparedness planning, logistics, needs assessment and response coordination.",review:"Follow official emergency guidance and trained responder direction."}
+];
+window.ZCSpecialistModels={list(){return zcSpecialistProfiles.map(x=>({...x}))},route(id,task){const profile=zcSpecialistProfiles.find(x=>x.id===id);if(!profile)return"Unknown specialist profile.";return "ZC SPECIALIST WORKFLOW · "+profile.name.toUpperCase()+"\n\nTASK\n"+clean(task)+"\n\nSCOPE\n"+profile.scope+"\n\nWORKFLOW\n1. Clarify objective, location, constraints and intended users.\n2. Identify reliable evidence, data and required expertise.\n3. List options, assumptions, risks and dependencies.\n4. Define validation steps and measurable success criteria.\n5. Present a draft plan for human approval.\n\nREVIEW BOUNDARY\n"+profile.review}};
+window.ZCModelEvaluation={last:null,run(){const oldKnowledge=window.ZCLearning.getAll(),oldMemory=window.ZCMemory.getAll();const tests=[
+ {name:"Knowledge learning and retrieval",run:()=>{const key="zc_eval_temp_"+Date.now();const fact="ZC evaluation token " + key;const ok=window.ZCLearning.learn(fact);return ok&&window.ZCKnowledgeEngine.search(key).length>0}},
+ {name:"Long-term memory save and retrieval",run:()=>{const note="ZC memory evaluation " + Date.now();const saved=window.ZCLongTermMemory.save(note);return saved&&window.ZCLongTermMemory.retrieve(note).length>0}},
+ {name:"Contextual reasoning output",run:()=>window.ZCContextualReasoning.analyze("evaluation").includes("STORED EVIDENCE")},
+ {name:"Decision framework output",run:()=>window.ZCDecisionCore.decide("evaluation").includes("OPTIONS")},
+ {name:"Conversation response",run:()=>typeof window.ZCConversationCore.respond("hello")==="string"},
+ {name:"Twelve specialist profiles",run:()=>window.ZCSpecialistModels.list().length===12},
+ {name:"Diagnostics module registry",run:()=>modules.includes("Model Evaluation Bench")&&modules.includes("Long-term Memory Retrieval")}
+ ];const results=tests.map(t=>{try{return{name:t.name,passed:!!t.run()}}catch(e){return{name:t.name,passed:false,error:String(e.message||e)}}});safeWrite(window.ZCLearning.key,oldKnowledge);safeWrite(window.ZCMemory.key,oldMemory);this.last={project:"ZC Intelligence",testedAt:new Date().toISOString(),passed:results.filter(x=>x.passed).length,total:results.length,results,scope:"Local framework checks only; not a model-quality, security or production-readiness benchmark."};return this.last},report(){if(!this.last)return"Run the evaluation first.";return "ZC MODEL EVALUATION\n"+this.last.passed+" / "+this.last.total+" local checks passed\n\n"+this.last.results.map(x=>(x.passed?"[PASS] ":"[FAIL] ")+x.name+(x.error?" — "+x.error:"")).join("\n")+"\n\n"+this.last.scope}};
+
 const agentNames=["business","education","technology","creative","science","engineering","health","finance","agriculture","climate","law","communications","transport","energy","space","humanitarian","security","research"];
 const agentLabels={business:"Business & enterprise",education:"Education & learning",technology:"Technology & software",creative:"Creative arts & media",science:"Science",engineering:"Engineering & manufacturing",health:"Health information (expert review required)",finance:"Financial education",agriculture:"Agriculture & food systems",climate:"Climate & environment",law:"Legal information (lawyer review required)",communications:"Communications & language",transport:"Transport & logistics",energy:"Energy & infrastructure",space:"Space & astronomy",humanitarian:"Humanitarian response",security:"Cybersecurity planning",research:"Research & evidence"};
 window.ZCAgents={list(){return agentNames.slice()},run(name,task){const label=agentLabels[name]||name;return "ZC "+label.toUpperCase()+" WORKFLOW\n\nTASK\n"+task+"\n\n1. Clarify objective, scope and constraints.\n2. Identify reliable domain sources and required expertise.\n3. Compare options, costs, risks and dependencies.\n4. Mark assumptions and unresolved questions.\n5. Propose next steps for human approval.\n\nThis prototype prepares a workflow only; it does not perform external actions or replace qualified professionals."}};
@@ -316,7 +415,7 @@ x=m.match(/^(?:decide about|help me decide about)\s+(.+)/i);if(x)return window.Z
 x=m.match(/^ask the\s+([a-z]+)\s+agent\s+to\s+(.+)/i);if(x&&agentNames.includes(x[1].toLowerCase()))return window.ZCAgents.run(x[1].toLowerCase(),x[2]);
 if(/diagnostics|check systems|system status/.test(low))return window.ZCDiagnostics.report();
 if(/company plan|roadmap/.test(low)){go("roadmap");return"Opened the ZC build roadmap."}
-const e=window.ZCEmotionCore.understand(m);return"ZC ("+e.emotion+"): "+e.reply+"\n\nTry: learn that ... / compare ... and ... / analyze ...";}};
+return window.ZCConversationCore.respond(m)+"\n\nTry: learn that ... / compare ... and ... / analyze ...";}};
 window.ZCCoreIntelligence={process:m=>window.ZCBrain.process(m),checkSystems:()=>window.ZCDiagnostics.check()};
 
 // Scientist Research Lab: local notebook only; cloud scientific services remain future work.
@@ -434,11 +533,108 @@ $("adminDiagnostics").addEventListener("click",()=>{$("adminReport").textContent
 $("runAgent").addEventListener("click",()=>{$("agentOutput").textContent=window.ZCAgents.run($("agentSelect").value,$("agentTask").value||"Create an initial plan and list missing information.")});
 document.querySelectorAll("[data-plan]").forEach(b=>b.addEventListener("click",()=>{const goal=prompt("Describe what you want to create:");if(goal)$("creatorOutput").textContent=window.ZCPlanningIntelligence.plan(b.dataset.plan+": "+goal)}));
 agentNames.forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=agentLabels[k];$("agentSelect").appendChild(o);const d=document.createElement("div");d.className="card";const s=document.createElement("strong"),p=document.createElement("p");s.textContent=agentLabels[k];p.textContent="Structured planning, evidence checklist and human-review prompts.";d.append(s,p);$("agentCards").appendChild(d)});
-const divisions=["Science & research","Engineering & manufacturing","Medicine & biotechnology (qualified oversight)","Education & learning","Business & enterprise","Finance & economic literacy","Agriculture & food systems","Climate & environment","Space & astronomy","Energy & infrastructure","Transport & logistics","Law & public policy (qualified review)","Communications & languages","Creative arts & media","Emergency response","Humanitarian innovation","Cybersecurity & trust","Governance, ethics & compliance"];
+const divisions=["Science and Engineering","Medicine and Biotechnology","Education and Research","Business and Finance","Agriculture and Climate","Space and Transportation","Law and Public Services","Cybersecurity","Energy and Communications","Manufacturing","Creative Arts and Media","Emergency and Humanitarian Services"];
 divisions.forEach(name=>{const d=document.createElement("div");d.className="card";const s=document.createElement("strong"),p=document.createElement("p");s.textContent=name;p.textContent="Future specialist division within the coordinated ZC ecosystem.";d.append(s,p);$("divisionCards").appendChild(d)});
+zcSpecialistProfiles.forEach(profile=>{const d=document.createElement("div");d.className="card";const h=document.createElement("strong"),p=document.createElement("p"),r=document.createElement("p");h.textContent=profile.name;p.textContent=profile.scope;r.className="small";r.textContent="Review: "+profile.review;d.append(h,p,r);$("zcSpecialistModelCards").appendChild(d)});
+$("zcRunModelEval").addEventListener("click",()=>{$("zcModelEvalOutput").textContent=window.ZCModelEvaluation.report()});
+$("zcExportModelEval").addEventListener("click",()=>{if(!window.ZCModelEvaluation.last){$("zcModelEvalOutput").textContent="Run the evaluation first.";return}zcDownload("ZC_Model_Evaluation_Report.json",JSON.stringify(window.ZCModelEvaluation.last,null,2),"application/json")});
+
 const companyPlanText=$("companyPlanText");
 $("copyCompanyPlan").addEventListener("click",()=>{companyPlanText.focus();companyPlanText.select();try{document.execCommand("copy");alert("Company plan text copied.")}catch(e){alert("Select the text and copy it manually.")}});
 $("downloadCompanyPlan").addEventListener("click",()=>{const blob=new Blob([companyPlanText.value],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ZC_Global_Technology_Group_Company_Plan_December_2026.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+
+// ZC PRODUCT ECOSYSTEM: lightweight local workspaces and browser-native tools.
+const ZC_PRODUCT_TASKS_KEY="zc_product_tasks_v1";
+const ZC_ETAMU_SHOTS_KEY="zc_etamu_shots_v1";
+const ZC_MUSIC_STEPS=16;
+const zcMusicRows=["Kick","Snare","Closed hat"];
+const zcMusicPattern=zcMusicRows.map(()=>Array(ZC_MUSIC_STEPS).fill(false));
+let zcMusicTimer=null,zcMusicStep=0,zcMusicAudio=null;
+function zcDownload(name,content,type){
+ const blob=new Blob([content],{type:type||"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function zcRenderShots(){
+ const a=safeRead(ZC_ETAMU_SHOTS_KEY,[]),box=$("etamuShots");box.textContent="";
+ if(!a.length){box.textContent="No shots added yet.";return}
+ a.forEach((v,i)=>{const d=document.createElement("div");d.className="record";d.textContent=(i+1)+". "+v.name+" · "+v.duration+" sec";box.appendChild(d)});
+}
+$("etamuPlan").addEventListener("click",()=>{
+ const title=$("etamuTitle").value.trim(),story=$("etamuStory").value.trim();
+ if(!title||!story){$("etamuOutput").textContent="Enter a project name and story objective first.";return}
+ $("etamuOutput").textContent=["ETAMU STUDIOZ — PRODUCTION PLAN","Project: "+title,"Format: "+$("etamuFormat").value,"Visual direction: "+$("etamuLook").value,"Story: "+story,"Workflow: 1. Script and storyboard  2. Capture footage  3. Organise media  4. Rough cut  5. Sound design  6. Colour correction  7. Review and export","Technical status: planning tools are active; full video rendering and advanced grading engine are not included."].join("\n");
+});
+$("etamuAddShot").addEventListener("click",()=>{
+ const name=$("etamuShot").value.trim(),duration=Math.max(1,Number($("etamuDuration").value)||1);
+ if(!name){$("etamuOutput").textContent="Enter a shot description.";return}
+ const a=safeRead(ZC_ETAMU_SHOTS_KEY,[]);a.push({name,duration});
+ if(!safeWrite(ZC_ETAMU_SHOTS_KEY,a)){$("etamuOutput").textContent="Could not save: browser storage may be full.";return}
+ $("etamuShot").value="";zcRenderShots();$("etamuOutput").textContent="Shot added to the local production list.";
+});
+$("etamuExport").addEventListener("click",()=>zcDownload("ETAMU_STUDIOZ_Shot_List.txt",safeRead(ZC_ETAMU_SHOTS_KEY,[]).map((v,i)=>(i+1)+". "+v.name+" — "+v.duration+" sec").join("\n")));
+function zcRenderMusic(){
+ const host=$("musicSequencer");host.textContent="";
+ zcMusicRows.forEach((row,r)=>{
+  const wrap=document.createElement("div");wrap.className="record";
+  const label=document.createElement("strong");label.textContent=row;wrap.appendChild(label);
+  const line=document.createElement("div");line.style.display="grid";line.style.gridTemplateColumns="repeat(8,minmax(0,1fr))";line.style.gap="4px";
+  zcMusicPattern[r].forEach((on,i)=>{const b=document.createElement("button");b.textContent=String(i+1);b.className=on?"":"secondary";b.style.padding="7px 2px";b.setAttribute("aria-pressed",String(on));b.addEventListener("click",()=>{zcMusicPattern[r][i]=!zcMusicPattern[r][i];zcRenderMusic()});line.appendChild(b)});
+  wrap.appendChild(line);host.appendChild(wrap);
+ });
+}
+function zcMusicSound(row){
+ try{
+  zcMusicAudio=zcMusicAudio||new (window.AudioContext||window.webkitAudioContext)();
+  const osc=zcMusicAudio.createOscillator(),gain=zcMusicAudio.createGain(),now=zcMusicAudio.currentTime;
+  osc.type=row===0?"sine":"triangle";osc.frequency.value=row===0?85:row===1?190:650;
+  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(row===0?.24:.09,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+.12);
+  osc.connect(gain);gain.connect(zcMusicAudio.destination);osc.start(now);osc.stop(now+.13);
+ }catch(e){$("musicOutput").textContent="Audio playback is not supported by this browser."}
+}
+function zcStopMusic(){if(zcMusicTimer){clearInterval(zcMusicTimer);zcMusicTimer=null} $("musicOutput").textContent="Beat playback stopped."}
+$("musicPlay").addEventListener("click",()=>{
+ zcStopMusic();const bpm=Math.min(220,Math.max(40,Number($("musicTempo").value)||100)),interval=60000/bpm/4;zcMusicStep=0;
+ $("musicOutput").textContent="Playing a simple browser-generated rhythm sketch.";
+ zcMusicTimer=setInterval(()=>{zcMusicPattern.forEach((row,r)=>{if(row[zcMusicStep])zcMusicSound(r)});zcMusicStep=(zcMusicStep+1)%ZC_MUSIC_STEPS},interval);
+});
+$("musicStop").addEventListener("click",zcStopMusic);
+$("musicClear").addEventListener("click",()=>{zcMusicPattern.forEach(row=>row.fill(false));zcRenderMusic();zcStopMusic()});
+$("musicBrief").addEventListener("click",()=>{
+ const title=$("musicTitle").value.trim();if(!title){$("musicOutput").textContent="Enter a track title.";return}
+ $("musicOutput").textContent=["ZC MUSIC — ARRANGEMENT BRIEF","Title: "+title,"Direction: "+$("musicGenre").value,"Creative idea: "+$("musicIdea").value,"Suggested structure: Intro · Verse · Pre-chorus · Chorus · Verse · Chorus · Bridge · Final chorus · Outro","Production next steps: choose tempo and key, develop drums and bass, add harmonic instruments, record vocals, mix, master and review."].join("\n");
+});
+zcRenderMusic();zcRenderShots();
+$("museGenerate").addEventListener("click",()=>{
+ const name=$("museName").value.trim()||"My ZC Application",purpose=$("musePurpose").value.trim(),type=$("museType").value;
+ const safeName=escapeHtml(name),safePurpose=escapeHtml(purpose||"A new application built with NOVA MUSE.");
+ const code='<!DOCTYPE html>\n<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+safeName+'</title><style>body{font:16px Arial;background:#071426;color:#eef8ff;margin:0;padding:40px}main{max-width:760px;margin:auto;background:#102a47;padding:28px;border-radius:16px}h1{color:#68e7ff}button{padding:10px 16px;background:#087bff;color:white;border:0;border-radius:8px}</style></head><body><main><small>NOVA MUSE STARTER · '+escapeHtml(type)+'</small><h1>'+safeName+'</h1><p>'+safePurpose+'</p><p>Starter page loaded successfully.</p></main></body></html>';
+ $("museCode").value=code;$("museOutput").textContent="Starter generated. Review and edit the code, then preview or download it.";
+});
+$("museDownload").addEventListener("click",()=>{if(!$("museCode").value.trim()){$("museOutput").textContent="Generate or enter code first.";return}zcDownload("NOVA_MUSE_Starter.html",$("museCode").value,"text/html;charset=utf-8")});
+$("musePreview").addEventListener("click",()=>{const code=$("museCode").value;if(!code.trim()){$("museOutput").textContent="Generate or enter code first.";return}$("museFrame").srcdoc=code;$("museOutput").textContent="Preview loaded in the sandboxed frame. This is a local preview, not a security audit."});
+function zcRenderTasks(){
+ const a=safeRead(ZC_PRODUCT_TASKS_KEY,[]),box=$("zctaskList");box.textContent="";
+ if(!a.length){box.textContent="No tasks yet.";return}
+ a.forEach((t,i)=>{const d=document.createElement("div");d.className="record";const label=document.createElement("label"),cb=document.createElement("input");cb.type="checkbox";cb.checked=!!t.done;cb.style.width="auto";cb.style.marginRight="8px";cb.addEventListener("change",()=>{a[i].done=cb.checked;safeWrite(ZC_PRODUCT_TASKS_KEY,a);zcRenderTasks()});label.appendChild(cb);label.appendChild(document.createTextNode(t.text+" · "+t.priority));d.appendChild(label);box.appendChild(d)});
+}
+$("zctaskAdd").addEventListener("click",()=>{const task=$("zctaskText").value.trim();if(!task)return;const a=safeRead(ZC_PRODUCT_TASKS_KEY,[]);a.push({text:task,priority:$("zctaskPriority").value,done:false});if(!safeWrite(ZC_PRODUCT_TASKS_KEY,a))return;$("zctaskText").value="";zcRenderTasks()});
+zcRenderTasks();
+$("voiceSpeak").addEventListener("click",()=>{
+ if(!("speechSynthesis" in window)){ $("voiceOutput").textContent="Speech synthesis is not supported in this browser.";return}
+ const u=new SpeechSynthesisUtterance($("voiceText").value);u.lang=$("voiceLanguage").value;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);$("voiceOutput").textContent="Speech request sent to the browser voice engine.";
+});
+$("voiceStop").addEventListener("click",()=>{if(window.speechSynthesis)window.speechSynthesis.cancel();$("voiceOutput").textContent="Speech stopped."});
+$("voiceListen").addEventListener("click",()=>{
+ const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Rec){$("voiceOutput").textContent="Speech recognition is unavailable in this browser. Try a supported browser; online access may be required.";return}
+ const rec=new Rec();rec.lang=$("voiceLanguage").value;rec.interimResults=false;rec.onresult=e=>{$("voiceText").value=e.results[0][0].transcript;$("voiceOutput").textContent="Voice input captured. Review the text before using it."};rec.onerror=e=>$("voiceOutput").textContent="Voice input error: "+e.error;rec.start();$("voiceOutput").textContent="Listening…";
+});
+$("zcrCreate").addEventListener("click",()=>{
+ const topic=$("zcrTopic").value.trim(),question=$("zcrQuestion").value.trim();
+ if(!topic||!question){$("zcrOutput").textContent="Enter a topic and research question.";return}
+ $("zcrOutput").textContent=["ZC RESEARCH — STUDY FRAMEWORK","Topic: "+topic,"Research question: "+question,"Hypothesis: "+$("zcrHypothesis").value,"1. Define the scope and key terms.","2. Review reliable primary and secondary sources; record author, date and URL.","3. Choose a method and identify variables.","4. Collect reproducible observations.","5. Analyse results and limitations.","6. State conclusions proportionate to evidence.","7. List unanswered questions and next steps."].join("\n");
+});
+
 refreshData();renderProjects();refreshAdmin();renderLab();initCloudPage();$("systemStatus").textContent="ZC LOCAL CORE READY · "+window.ZCDiagnostics.check().length+" CHECKS";
 console.log("ZC Intelligence local prototype initialised.");
 })();
